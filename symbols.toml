@@ -1,0 +1,8 @@
+# Tony Hawk's Pro Skater 4: symbol map (psxrecomp/docs/SYMBOLS.md).
+
+[[func]]
+pc = 0x800A7820
+name = "BootEntry"
+emit = false
+status = "guessed"
+note = "SYSTEM.CNF / EXE entry PC (probe seed)"

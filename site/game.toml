@@ -1,0 +1,44 @@
+schema = 1
+id = "tony-hawk-s-pro-skater-4"
+name = "Tony Hawk's Pro Skater 4 Recompiled"
+original = "Tony Hawk's Pro Skater 4"
+year = 2002
+serial = "SLES-03956"
+region = "Europe (PAL)"
+languages = ["fr"]
+summary = "Tony Hawk's Pro Skater 4, from your own disc."
+saves = "saves` / `build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 1
+chd = false
+note = ""
+
+[exe]
+macos = "Tony_Hawk_s_Pro_Skater_4"
+windows = "Tony_Hawk_s_Pro_Skater_4.exe"
+linux = "Tony_Hawk_s_Pro_Skater_4"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = ""
+memory = ""
+measured_on = ""
+
+[systems]
+macos = "not tested"
+windows = "not tested"
+linux = "not tested"
+
+[[status]]
+area = "The whole game"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "Not built or played yet."

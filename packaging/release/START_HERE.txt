@@ -1,0 +1,10 @@
+Tony Hawk's Pro Skater 4 Recompiled @VERSION@
+
+1. Open Tony_Hawk_s_Pro_Skater_4 (Tony_Hawk_s_Pro_Skater_4.exe on Windows).
+2. In the setup window, click "Browse Disc" and choose the .cue file of your own
+   Tony Hawk's Pro Skater 4 disc, SLES-03956.
+3. Click "Generate & rebuild" and wait. The game is built on your computer.
+
+No game disc, game code or retail BIOS is included. OpenBIOS is bundled.
+Your memory cards are inside this folder, in saves or in build-release/saves.
+What you need and how to install the build tools: README.md.

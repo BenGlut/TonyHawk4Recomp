@@ -1,0 +1,53 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Tony Hawk's Pro Skater 4"
+id = "SLES-03956"
+players = 2
+exe = "disc/SLES_039.56"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x800A7820"
+text_size = "0x000D5000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tony Hawk's Pro Skater 4 (France).bin"
+cue_name = "Tony Hawk's Pro Skater 4 (France).cue"
+boot_exe = "SLES_039.56"
+known_sizes = [747338592]
+known_md5 = [
+  "70c4214031d95742b58c827cc093118e",
+]
+known_sha1 = [
+  "276056e73dfd194cb2d84d0100fb8987f038a4d1",
+]
+known_crc32 = [
+  "8688e706",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Tony Hawk's Pro Skater 4 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "ad7bd248819c3cd12bcbbbf89607e25add9f42c6f5322064c9a70a8e6096efe2"

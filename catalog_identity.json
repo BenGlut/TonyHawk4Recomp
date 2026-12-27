@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Tony Hawk's Pro Skater 4",
+    "id": "SLES-03956",
+    "boot_exe": "SLES_039.56"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "2002",
+    "region": "Europe",
+    "players": 2
+  },
+  "rom_identity": {
+    "cue_name": "Tony Hawk's Pro Skater 4 (France).cue",
+    "bin_name": "Tony Hawk's Pro Skater 4 (France).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 747338592,
+      "md5": "70c4214031d95742b58c827cc093118e",
+      "sha1": "276056e73dfd194cb2d84d0100fb8987f038a4d1",
+      "crc32": "8688e706"
+    },
+    "disc_fp": "ad7bd248819c3cd12bcbbbf89607e25add9f42c6f5322064c9a70a8e6096efe2"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x800A7820",
+    "text_size": "0x000D5000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 1895,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}
