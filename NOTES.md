@@ -23,7 +23,8 @@
 - English, same day and machine: main menu and career menu, texts in English; 0 unknown dispatches in 150 s. Neither main menu offers a language.
 - Module addresses seen: mainmenu, carsel and levelsel at 0x8010D848, playsel at 0x801EF964 (French); their bytes in memory are those of the disc after
   relocation, all of them. In play no module is loaded.
-- Pointer to the skater: 0x800D9718 / 0x800D8CBC, 0 in the menus and while a level loads. VBlank counter: 0x800D9ACC / 0x800D9070, waited on by
+- Pointer to the skater: 0x800D9718 / 0x800D8CBC, 0 in the menus, set at the end of the loading, before "press X to play";
+  in play its first words change all the time. VBlank counter: 0x800D9ACC / 0x800D9070, waited on by
   0x8005273C / 0x800526FC. Routes: `tools/run/route_level.py`.
 
 ## Code
@@ -36,7 +37,9 @@
 - Copy protection: no LibCrypt key read found. The program and the 17 modules never move COP0 register 3; the program has five COP0 moves, none of
   them to a debug register. What the running game does is said below once seen.
 - The program does not read the BIOS region letter (0xBFC7FF52).
-- `VSync` is 0x800A87D4; the calls at 0x8008008C to 0x800802FC belong to the film player. Frame step in a level: to be measured in the running game.
+- `VSync` is 0x800A87D4; the calls at 0x8008008C to 0x800802FC belong to the film player. Frame step in the first level, standing or pushing: 2 VBlanks a picture, 149 of 149 (French).
+- They are compiled while the game runs: 170 million interpreted instructions in the first 150 s run, 4.7 million in the next 117 s one. Translating
+  them ahead needs a small addition to the framework (each image and its relocations are two extents of CD.WAD).
 - Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
 - When one loads below 0x800E5000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
 

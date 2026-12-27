@@ -3,7 +3,7 @@ The live code modules are a list (tools/study/modules.py): the menu on the scree
 import os
 from steps import *
 DISC = int(os.environ.get('DISC', '1')); HEAD = {1: 0x800D6254, 2: 0x800D5774}[DISC]      # tools/study/two_programs.py
-SKATER = {1: 0x800D9718, 2: 0x800D8CBC}[DISC]     # pointer to the skater: 0 in the menus and while a level loads (seven captures), set in play
+SKATER = {1: 0x800D9718, 2: 0x800D8CBC}[DISC]     # pointer to the skater: 0 in the menus, set at the end of the loading
 def name_hash(s):                                                                          # 0x80024D0C, the same in both programs
     h = 0xFFFFFFFF
     for c in s.encode():
@@ -25,10 +25,21 @@ def keep(name):
     os.makedirs(f'{W}/logs/ram', exist_ok=True)
     with open(f'{W}/logs/ram/{name}.bin', 'wb') as f:
         for a in range(0x80000000, 0x80200000, 0x4000): f.write(ram(a, 0x4000))
+def changed(n=30):
+    """How many of the skater's first 256 words change in n frames: 0 on the loading screen that waits for CROSS, where the skater already exists."""
+    p = u32(SKATER)
+    if p >> 24 != 0x80: return 0
+    a = ram(p, 0x400); frames(n); b = ram(p, 0x400); return sum(a[i:i + 4] != b[i:i + 4] for i in range(0, 0x400, 4))
+def alive():
+    """The skater lives: his data change in each of three windows. One window is not enough, the end of the loading writes them once too."""
+    for k in range(3):
+        if k: frames(40)
+        if names() or changed(20) < 5: return False
+    return True
 def into_level():
-    """From power-on into the first level, waiting on the memory: main menu (its module), a skater in play (its pointer), and the skater moves."""
+    """From power-on into the first level, waiting on the memory: main menu (its module), the skater exists (its pointer), then the skater lives."""
     reach('mainmenu', lambda: 'mainmenu' in names(), keys='START', patience=100)
-    reach('level', lambda: u32(SKATER) >> 24 == 0x80 and not names(), keys='CROSS', patience=100)
-    frames(100); p = u32(SKATER); a = ram(p, 0x400); shot('level-a'); put(1, 'UP'); frames(100); put(1); b = ram(u32(SKATER), 0x400); shot('level-b')
-    n = sum(a[i:i + 4] != b[i:i + 4] for i in range(0, 0x400, 4)); say(f'skater at {p:#x}, {n} of 256 words changed in 100 frames')
-    if u32(SKATER) != p or n < 10: fail('the skater does not move')
+    reach('loaded', lambda: u32(SKATER) >> 24 == 0x80 and not names(), keys='CROSS', patience=100)
+    reach('level', alive, keys='CROSS', patience=100)
+    frames(200); shot('level-a'); put(1, 'UP'); n = changed(100); put(1); shot('level-b'); say(f'skater at {u32(SKATER):#x}, {n} of 256 words changed in 100 frames')
+    if n < 10: fail('the skater does not move')

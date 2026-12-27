@@ -14,11 +14,14 @@ def call(cmd, tcp_port=4385, **kw):  # 'port' is a server field (pad port), not 
         if not c: break
         buf += c
     s.close(); return json.loads(buf)
+LONGEST = [0.0]   # the longest time between two answers inside frames(), seconds: the server answers from the game loop, so a stall shows here
 def frames(n):
     """Wait until the game made n more VBlanks: the same time for the game whether it is paced or runs as fast as it can."""
     import time
     end = call('frame')['frame'] + n; limit = time.time() + 5 + n / 5
+    t = time.time()
     while call('frame')['frame'] < end:
+        now = time.time(); LONGEST[0] = max(LONGEST[0], now - t); t = now
         if time.time() > limit: raise SystemExit('FAILED: the game stands still')
         time.sleep(0.01)
 def picture(path):

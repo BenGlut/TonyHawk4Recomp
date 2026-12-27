@@ -3,7 +3,7 @@
   reach('title', lambda: u32(MENU) == MAIN, keys='START CROSS')   press the keys in turn until the memory says yes, or fail with a picture
 reach() presses as soon as the picture was the same three times (a legal screen, a menu that waits), and every `patience` frames at the latest
 (a moving picture that waits). A pulsing word or a small sprite counts as the same picture. Fails loudly: exit 1, picture <name>-failed.png."""
-import os, struct, sys, time, zlib
+import os, struct, sys, time, zlib, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dbg import call, frames, picture
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -24,11 +24,22 @@ def say(*a): print(f'{time.time() - T0:6.1f}s frame {frame()}', *a, flush=True)
 def shot(name):
     global _n; _n += 1; p = f'{OUT}/{_n:03d}-{name}.png'
     if os.path.exists(p): os.remove(p)
-    picture(p); end = time.time() + 5                                                    # the game writes it with its next picture
+    picture(p); end = time.time() + 5; asked = None                                      # the game writes it with its next picture
     while time.time() < end:
         if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return p
+        # The window does not draw again a screen that does not change, so no window picture comes: take the game's video memory instead.
+        if asked is None and time.time() > end - 3:
+            asked = frame(); call('screenshot_file', path=p)
+            say(f'the window drew no new picture: {name} is taken from the video memory')
         time.sleep(0.02)
     sys.exit(f'FAILED: no picture {p}')
+def sound_count():
+    """Sound gaps, dropped samples, what the game's mix carried (samples) and the seconds of sound the device took. Fails when the count
+    cannot be trusted: the output must run and pull the sound ("legacy-push" counts frames that no device takes)."""
+    a = call('audio_stats'); o = a.get('out', {}); mix, host = a['taps'][0], a['taps'][-1]      # "spu_out": the game's mix; "host": the device
+    if o.get('active') != 1 or o.get('mode') != 'bridge-pull': fail(f'the sound output cannot be counted: {o}')
+    return o.get('underruns', 0), o.get('overflow_drops', 0), mix['audible'], host['frames'] / host['rate']
+SOUND_FLOOR = 0.97 if os.environ.get('SOUND') == 'real' else 0.95      # share of the run's seconds the device must have taken; the mini's dummy: about 0.95
 def fail(why):
     try: shot('failed'); print(call('dispatch_stats'))
     except (OSError, ValueError, SystemExit) as e: print('no answer from the game:', e)
@@ -81,9 +92,21 @@ def reach(name, there, keys='START CROSS', limit=150, port=1, every=40, patience
             press(keys[k % len(keys)], port); k += 1; still = 1; last = frame()
         else: frames(every)
     fail(f'{name} never came in {limit} s and {k} presses')
+def keep_interpreted():
+    """The addresses the interpreter ran in this run, added to logs/interp-disc<n>.json (tools/run/interp_list.py reads them)."""
+    path = f'{W}/logs/interp-disc{os.environ.get("DISC", "1")}.json'; all_ = json.load(open(path)) if os.path.exists(path) else {}
+    skip = 0
+    while True:
+        r = call('dirty_ram_stats', skip=skip); rows = r.get('per_pc', [])
+        for e in rows: all_[e['pc']] = max(all_.get(e['pc'], 0), e['insns'])
+        skip += len(rows)
+        if not rows or skip >= r.get('per_pc_matching', 0): break
+    json.dump(all_, open(path, 'w'))
+    print('interpreted addresses kept:', len(all_), '->', os.path.relpath(path, W))
 def report():
     """The three figures every route ends with. Fails on code that nobody translated."""
     m = call('dispatch_stats'); print('unknown dispatches:', m); print('interpreter:', call('dirty_ram_stats').get('insns_run'), 'instructions')
+    keep_interpreted()
     a = call('audio_stats'); o = a.get('out', {}); print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', o.get('underruns'))
     if m.get('miss_total') != 0: fail('code was called that nobody translated')
 

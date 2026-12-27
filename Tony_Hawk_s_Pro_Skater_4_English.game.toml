@@ -4,6 +4,8 @@
 name = "Tony Hawk's Pro Skater 4"
 id = "SLES-03954"
 players = 2
+# Frame step: a new picture every 2 VBlanks, 25 a second (French, first level: 150 pictures in 300 VBlanks;
+# PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/route_level.py).
 exe = "disc2/SLES_039.54"
 # Two editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = French, 2 = English.
 # A player needs one of them. Placeholders: the launcher stores the player's own disc.
