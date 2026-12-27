@@ -1,0 +1,34 @@
+"""thps4.py: what the game says about where it is, for the routes. DISC=1 (French) or 2 (English), as in env.sh.
+The live code modules are a list (tools/study/modules.py): the menu on the screen is the module that is loaded."""
+import os
+from steps import *
+DISC = int(os.environ.get('DISC', '1')); HEAD = {1: 0x800D6254, 2: 0x800D5774}[DISC]      # tools/study/two_programs.py
+SKATER = {1: 0x800D9718, 2: 0x800D8CBC}[DISC]     # pointer to the skater: 0 in the menus and while a level loads (seven captures), set in play
+def name_hash(s):                                                                          # 0x80024D0C, the same in both programs
+    h = 0xFFFFFFFF
+    for c in s.encode():
+        b = (c ^ h) & 0xFF
+        for _ in range(8):
+            h = (h << 1 | h >> 31) & 0xFFFFFFFF
+            if b & 1: h ^= 0xEDB88320
+            b >>= 1
+    return h
+NAMES = {name_hash(n): n for n in 'EdMod mainmenu playsel levelsel cresel creedit cresave statedit tricksel multisel handicap options equipsel carsel credits'.split()}
+def modules():
+    """[(name or id, base address)] of the modules in memory."""
+    out = []; p = u32(HEAD)
+    while p >> 24 == 0x80 and len(out) < 32: out.append((NAMES.get(u32(p + 8), f'{u32(p + 8):08x}'), u32(p + 4))); p = u32(p + 0x2C)
+    return out
+def names(): return [n for n, _ in modules()]
+def keep(name):
+    """The 2 MB of memory in logs/ram/<name>.bin (stays on this computer)."""
+    os.makedirs(f'{W}/logs/ram', exist_ok=True)
+    with open(f'{W}/logs/ram/{name}.bin', 'wb') as f:
+        for a in range(0x80000000, 0x80200000, 0x4000): f.write(ram(a, 0x4000))
+def into_level():
+    """From power-on into the first level, waiting on the memory: main menu (its module), a skater in play (its pointer), and the skater moves."""
+    reach('mainmenu', lambda: 'mainmenu' in names(), keys='START', patience=100)
+    reach('level', lambda: u32(SKATER) >> 24 == 0x80 and not names(), keys='CROSS', patience=100)
+    frames(100); p = u32(SKATER); a = ram(p, 0x400); shot('level-a'); put(1, 'UP'); frames(100); put(1); b = ram(u32(SKATER), 0x400); shot('level-b')
+    n = sum(a[i:i + 4] != b[i:i + 4] for i in range(0, 0x400, 4)); say(f'skater at {p:#x}, {n} of 256 words changed in 100 frames')
+    if u32(SKATER) != p or n < 10: fail('the skater does not move')

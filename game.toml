@@ -5,7 +5,11 @@ name = "Tony Hawk's Pro Skater 4"
 id = "SLES-03956"
 players = 2
 exe = "disc/SLES_039.56"
-disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+# Two editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = French, 2 = English.
+# A player needs one of them. Placeholders: the launcher stores the player's own disc.
+discs = ["disc/game.cue", "disc2/game.cue"]
+disc_serials = ["SLES-03956", "SLES-03954"]
+program_discs = [1]
 load_address = "0x80010000"
 entry_pc = "0x800A7820"
 text_size = "0x000D5000"
@@ -34,7 +38,7 @@ out_dir = "generated"
 strict = true
 
 [runtime]
-window_title = "Tony Hawk's Pro Skater 4 Recompiled"
+window_title = "Tony Hawk's Pro Skater 4 - French"
 memcard_dir = "saves"
 overlay_cache = true
 

@@ -7,6 +7,18 @@ import glob, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from psxfile import Disc
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); HEAD = 0x800D6254
+NAMES = 'EdMod mainmenu playsel levelsel cresel creedit cresave statedit tricksel multisel handicap options equipsel carsel credits'.split()
+def name_hash(s):
+    """0x80024D0C: the key of a file in CD.HED ('mainmenu.bin') and of a live module ('mainmenu')."""
+    h = 0xFFFFFFFF
+    for c in s.encode():
+        b = (c ^ h) & 0xFF
+        for _ in range(8):
+            h = (h << 1 | h >> 31) & 0xFFFFFFFF
+            if b & 1: h ^= 0xEDB88320
+            b >>= 1
+    return h
+FILES = {name_hash(n + '.bin'): n for n in NAMES}; LIVE = {name_hash(n): n for n in NAMES}
 u32 = lambda b, o: struct.unpack_from('<I', b, o)[0]
 def parse(r):
     v = struct.unpack(f'<{len(r) // 4}I', r[:len(r) & ~3]); out = []; i = 0
@@ -31,7 +43,7 @@ def modules():
     for (o, k, s), (o2, k2, s2) in zip(e, e[1:]):
         b = w[o:o + s]
         if sig(b) and u32(w, o2) == 1:
-            r = parse(w[o2:o2 + s2]); r and all(x[0] + 4 <= s for x in r) and out.append((f'{k:08x}', b, r))
+            r = parse(w[o2:o2 + s2]); r and all(x[0] + 4 <= s for x in r) and out.append((FILES.get(k, f'{k:08x}'), b, r))
         elif 0 < u32(b, 0) < 256 and b[4:20].rstrip(b'\0')[-4:] in (b'.bin', b'.rel'):              # .pre: count, then name (16), size, bytes
             p = 4; got = {}
             for _ in range(u32(b, 0)):
@@ -49,5 +61,5 @@ if __name__ == '__main__':
     while p >> 24 == 0x80 and seen < 32:
         q = p & 0x1FFFFF; base = u32(ram, q + 4); a = base & 0x1FFFFF; seen += 1
         best = max(((sum(x == y for x, y in zip(relocate(b, r, base), ram[a:a + len(b)])) / len(b), n, len(b)) for n, b, r in M))
-        print(f'{best[1]:10s} at {base:#x}..{base + best[2]:#x} id {u32(ram, q + 8):08x} same bytes {best[0]:.4f}'); p = u32(ram, q + 0x2C)
+        print(f'{best[1]:10s} at {base:#x}..{base + best[2]:#x} id {LIVE.get(u32(ram, q + 8), hex(u32(ram, q + 8)))} same bytes {best[0]:.4f}'); p = u32(ram, q + 0x2C)
     print(seen, 'modules in memory')

@@ -3,9 +3,9 @@ id = "tony-hawk-s-pro-skater-4"
 name = "Tony Hawk's Pro Skater 4 Recompiled"
 original = "Tony Hawk's Pro Skater 4"
 year = 2002
-serial = "SLES-03956"
+serial = "SLES-03956"   # French; the English edition is SLES-03954 (its program: Tony_Hawk_s_Pro_Skater_4_English)
 region = "Europe (PAL)"
-languages = ["fr"]
+languages = ["en", "fr"]   # one per disc: the French disc has French only, the English disc English only
 summary = "Tony Hawk's Pro Skater 4, from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
@@ -17,9 +17,9 @@ chd = false
 note = ""
 
 [exe]
-macos = "Tony_Hawk_s_Pro_Skater_4"
-windows = "Tony_Hawk_s_Pro_Skater_4.exe"
-linux = "Tony_Hawk_s_Pro_Skater_4"
+macos = "Tony_Hawk_s_Pro_Skater_4_French"
+windows = "Tony_Hawk_s_Pro_Skater_4_French.exe"
+linux = "Tony_Hawk_s_Pro_Skater_4_French"
 
 [tools]
 macos = ["xcode-select --install", "brew install cmake ninja python"]

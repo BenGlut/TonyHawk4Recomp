@@ -1,12 +1,30 @@
 # Tony Hawk's Pro Skater 4 (Europe (PAL)): notes
 
-"Read" means read in the code or on the disc; nothing here was seen in a running game yet, unless it says so.
+"Read" means read in the code or on the disc, "seen" means seen in the running game.
 
 ## Disc
 
 - 1 track, no CD audio.
 - Track 1: 747,338,592 bytes, MD5 70c4214031d95742b58c827cc093118e, SHA-1 276056e73dfd194cb2d84d0100fb8987f038a4d1, CRC-32 8688e706.
 - Serial SLES-03956, volume SLES_03956. Program SLES_039.56: load 0x80010000, entry 0x800A7820, size 0xD5000.
+
+## Two editions, two programs
+
+- 1 = French, SLES-03956 (`game.toml`, `generated/`). 2 = English, SLES-03954 (`Tony_Hawk_s_Pro_Skater_4_English.game.toml`, `generated-disc2/`), one
+  data track of 747,319,776 bytes, MD5 864c4033af70850fe1524e587ed21a56. `DISC=2` in front of a `tools/run` command takes the second one.
+- Same bytes on both discs: films, COMPILED.XA, PAD.DAT, THPS4.JSP. Different: the program, CD.HED, CD.WAD.
+- Both programs have 2,319 functions in the same order, 2,307 of the same shape. `tools/study/two_programs.py <A> <B> <address>` gives an address of
+  one in the other, so what is found in one is not studied again. gp: 0x800D5F5C / 0x800D546C.
+
+## Seen in the running game
+
+- French, 2026-12-27, macOS (M1): logos, main menu, new career, level choice, College played for a few seconds, pause menu; texts in French; 0 unknown
+  dispatches in 150 s.
+- English, same day and machine: main menu and career menu, texts in English; 0 unknown dispatches in 150 s. Neither main menu offers a language.
+- Module addresses seen: mainmenu, carsel and levelsel at 0x8010D848, playsel at 0x801EF964 (French); their bytes in memory are those of the disc after
+  relocation, all of them. In play no module is loaded.
+- Pointer to the skater: 0x800D9718 / 0x800D8CBC, 0 in the menus and while a level loads. VBlank counter: 0x800D9ACC / 0x800D9070, waited on by
+  0x8005273C / 0x800526FC. Routes: `tools/run/route_level.py`.
 
 ## Code
 

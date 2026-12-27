@@ -1,0 +1,57 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc. The English edition; game.toml is the French one.
+
+[game]
+name = "Tony Hawk's Pro Skater 4"
+id = "SLES-03954"
+players = 2
+exe = "disc2/SLES_039.54"
+# Two editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = French, 2 = English.
+# A player needs one of them. Placeholders: the launcher stores the player's own disc.
+discs = ["disc/game.cue", "disc2/game.cue"]
+disc_serials = ["SLES-03956", "SLES-03954"]
+program_discs = [2]
+load_address = "0x80010000"
+entry_pc = "0x800A7114"
+text_size = "0x000D4800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc2"
+bin_name = "Tony Hawk's Pro Skater 4 (Europe).bin"
+cue_name = "Tony Hawk's Pro Skater 4 (Europe).cue"
+boot_exe = "SLES_039.54"
+known_sizes = [747319776]
+known_md5 = [
+  "864c4033af70850fe1524e587ed21a56",
+]
+known_sha1 = [
+  "6eb5840e083a61f28320b8de8d24ab95bf891db0",
+]
+known_crc32 = [
+  "639c92dd",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs-disc2.txt"
+out_dir = "generated-disc2"
+strict = true
+
+[runtime]
+window_title = "Tony Hawk's Pro Skater 4 - English"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "9c3b4a75de7d86141d9cb22c2ca5bfd571e0262049d76d1225a48910c19be630"

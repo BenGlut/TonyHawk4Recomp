@@ -11,6 +11,7 @@
 # committed: it is derived from the copyrighted disc. Every player provides their
 # own disc. No disc-derived file goes into git.
 /generated/
+/generated-disc2/
 # psxrecomp_cli.py work areas (overlay toolchain download, static overlay
 # shard evidence -- the latter holds bytes read from the disc).
 /.cache/
@@ -26,6 +27,7 @@
 /saves/
 /prepared_disc/
 /disc
+/disc2
 .settings/
 
 # Disc / image / memcard formats

@@ -46,7 +46,7 @@ jobs:
       - name: Setup host starts (DLLs load, mod catalog audit)
         working-directory: kit
         run: |
-          $p = Start-Process -FilePath .\Tony_Hawk_s_Pro_Skater_4.exe -ArgumentList "--audit-mod-plugins","mods" `
+          $p = Start-Process -FilePath .\Tony_Hawk_s_Pro_Skater_4_French.exe -ArgumentList "--audit-mod-plugins","mods" `
                -NoNewWindow -PassThru -RedirectStandardOutput audit.txt -RedirectStandardError audit-err.txt
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "setup host did not exit within 120 s" }
           Get-Content audit.txt, audit-err.txt
