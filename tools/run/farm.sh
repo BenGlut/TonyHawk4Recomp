@@ -12,7 +12,8 @@ bad=0; run() { n=$1; shift; "$@" > logs/farm-$n.txt 2>&1; rc=$?; echo "$n: exit 
 SAVE="START UP CROSS UP UP CROSS CROSS CROSS CROSS CROSS CROSS"; R="tools/run/run.sh build-release"
 case "$1" in
   wide) run wide-end env WIDE=1 GAME_HD=work/hd2 IR=4x $R tools/run/route_end.py "$SAVE"; run wide-two env WIDE=1 GAME_HD=work/hd2 IR=4x $R tools/run/route_two.py ;;
-  routes) run english env DISC=2 $R tools/run/route_level.py; run end env GAME_HD=work/hd2 IR=4x $R tools/run/route_end.py "$SAVE"; run two env GAME_HD=work/hd2 IR=4x $R tools/run/route_two.py ;;
+  routes) run english env DISC=2 $R tools/run/route_level.py; run end env GAME_HD=work/hd2 IR=4x $R tools/run/route_end.py "$SAVE"; run two env GAME_HD=work/hd2 IR=4x $R tools/run/route_two.py
+    run score env $R tools/run/score.py; rm -rf logs/kept/1-route_two/score; mv logs/kept/1-score logs/kept/1-route_two/score ;;
   *) echo "wide or routes"; exit 2 ;;
 esac
 exit $bad

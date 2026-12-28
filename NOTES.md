@@ -27,6 +27,21 @@
 The kit's packaging and its checks, git's ignore list, the HD tool and `tools/run/farm.sh` find a new disc by themselves. An HD pack serves every edition;
 `tools/run/hd_count.py` says what it lacks on a new one. An American disc runs at 60 Hz: 50 is written in the texts, and the scripts wait in pictures.
 
+### The American disc (read only, nothing built yet; meant for 0.2.0)
+
+- SLUS-01485: one data track of 747,317,424 bytes, MD5 fd4f81cd5bdf3e1e4a08c0e54abc3754, SHA-1 4857b347c6aec4180311b8f1beafc281d34a254a. Program SLUS_014.85:
+  load 0x80010000, entry 0x800A7030, size 0xD4800, gp 0x800D51B4.
+- Same bytes as the English disc: every film, COMPILED.XA, PAD.DAT, THPS4.JSP. Different: the program, CD.HED, CD.WAD. CD.WAD holds the same 1,945 files in the
+  same order; 29 differ: code modules, their relocations, the archives around them, and one picture font (b_65.fnt of the level choice).
+- Texts in English with American spelling ("Cap color"), other memory card messages; saves are named BASLUS-01485, so no save goes from one edition to another.
+  No other language found in the program; the screen was not looked at.
+- 2,318 functions, 2,290 of the shape they have in the English edition. Addresses (English -> American): module list 0x800D5774 -> 0x800D54BC, skater
+  0x800D8CBC -> 0x800D8954, VBlank counter 0x800D9070 -> 0x800D8D08, WaitVBlanks 0x800526FC -> 0x8005264C, name hash 0x80024D0C -> 0x80024D00.
+- 60 Hz: the same waits as in Europe (2 VBlanks in the main loop), so 30 new pictures a second where the European discs give 25. Counters of a second go from 25 to 30, delays
+  from 416 / 208 / 624 to 500 / 250 / 750, the picture from 256 to 240 lines, with the texts placed for it.
+- Copy protection: five words on the disc look like a write to debug register 3. They sit at the same places in the same files on all three discs, all in films, sound or
+  picture data (the one of CD.WAD in member f706658a, which has no function end); no program has any. Chance, not code.
+
 ## Seen in the running game
 
 - French, 2026-12-27, macOS (M1): logos, main menu, new career, level choice, College played for a few seconds, pause menu; texts in French; 0 unknown
