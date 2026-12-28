@@ -85,6 +85,9 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
   the port corrects for (0.5 %): it then shows a gap about every 22 s that no player hears.
 - Linux, 2026-12-28, the kit of 4fb72fc in a container on a Mac mini M4: setup, build, launcher (disc verified, OpenBIOS), then the game's opening films
   to frame 6238; 99.99 % of the game's instructions native. No level played on Linux.
+- 30 minutes in College from the kit of 4fb72fc, installed as a new player, Mac mini M4: 49.75 VBlanks a second (slowest half minute 49.73), no sound gap
+  in the 30 minutes (5 while starting, before the level), 0 unknown dispatches, about 0.2 GB. An earlier run on a Mac mini M6 loaded with other builds
+  (load 33, the kit of 8740c13, same game code) had one gap after 25 minutes.
 - With the HD textures at 4x, Mac mini M4, 5 minutes in College: no gap, 49.75 VBlanks a second, about 0.9 GB (0.2 GB without).
 
 ## 16:9 (seen 2026-12-28, College, 4x)
