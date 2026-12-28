@@ -1,4 +1,4 @@
-# Tony Hawk's Pro Skater 4 (PAL, French SLES-03956 and English SLES-03954): self-compile setup host on the kit framework.
+# Tony Hawk's Pro Skater 4 (PAL French SLES-03956 and English SLES-03954, NTSC American SLUS-01485): self-compile setup host on the kit framework.
 # The game C comes from the player's own disc (psxrecomp_cli.py generate) and is never committed.
 cmake_minimum_required(VERSION 3.20)
 set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH "Path to psxrecomp")
@@ -22,8 +22,8 @@ if(NOT PSX_BUILD_MODE AND NOT PSX_DEBUG_TOOLS)
     set(PSX_BUILD_MODE release)
 endif()
 
-# Two programs from one project, one per edition of the disc: French (game.toml) and English (its config is named after its program, which is how
-# the runtime finds it). They share the build folder, the settings and the saves: psxrecomp docs/config_schema.md, "Several programs in one set".
+# Three programs from one project, one per edition of the disc: French (game.toml), English and American (their config is named after its program,
+# which is how the runtime finds it). They share the build folder, the settings and the saves: psxrecomp docs/config_schema.md, "Several programs in one set".
 # A player owns one disc: a program whose disc was not read is left out of the build (PSXRECOMP_REQUIRE_GAME_C). With no C at all, both stay, and
 # the framework's own error says what is missing. Same way as the Resident Evil 2 project's.
 file(GLOB _thps4_read "${CMAKE_CURRENT_SOURCE_DIR}/generated*/*_dispatch.c")
@@ -82,3 +82,4 @@ set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/thps4_hd_t
 # One line per disc. What else a new disc needs: NOTES.md, "To add a disc".
 thps4_program(French 1 game.toml SLES_039.56)
 thps4_program(English 2 Tony_Hawk_s_Pro_Skater_4_English.game.toml SLES_039.54)
+thps4_program(American 3 Tony_Hawk_s_Pro_Skater_4_American.game.toml SLUS_014.85)

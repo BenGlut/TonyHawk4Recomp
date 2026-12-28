@@ -1,10 +1,10 @@
-"""thps4.py: what the game says about where it is, for the routes. DISC=1 (French) or 2 (English), as in env.sh.
+"""thps4.py: what the game says about where it is, for the routes. DISC=1 (French), 2 (English) or 3 (American), as in env.sh.
 The live code modules are a list (tools/study/modules.py): the menu on the screen is the module that is loaded."""
 import os
 from steps import *
-DISC = int(os.environ.get('DISC', '1')); HEAD = {1: 0x800D6254, 2: 0x800D5774}[DISC]      # tools/study/two_programs.py
-SKATER = {1: 0x800D9718, 2: 0x800D8CBC}[DISC]     # pointer to the skater: 0 in the menus, set at the end of the loading
-def name_hash(s):                                                                          # 0x80024D0C, the same in both programs
+DISC = int(os.environ.get('DISC', '1')); HEAD = {1: 0x800D6254, 2: 0x800D5774, 3: 0x800D54BC}[DISC]      # tools/study/two_programs.py
+SKATER = {1: 0x800D9718, 2: 0x800D8CBC, 3: 0x800D8954}[DISC]     # pointer to the skater: 0 in the menus, set at the end of the loading
+def name_hash(s):                                                                          # 0x80024D0C (Europe), 0x80024D00 (America): the same function
     h = 0xFFFFFFFF
     for c in s.encode():
         b = (c ^ h) & 0xFF

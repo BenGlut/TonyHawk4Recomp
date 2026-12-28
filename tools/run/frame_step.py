@@ -3,7 +3,7 @@
 Steps one VBlank at a time and reads the game's own VBlank counter (0x800D9ACC French) and the pointer to the picture being drawn (0x800D9B2C)."""
 import collections
 from thps4 import *
-VBL, PIC = {1: (0x800D9ACC, 0x800D9B2C), 2: (0x800D9070, 0x800D90D0)}[DISC]
+VBL, PIC = {1: (0x800D9ACC, 0x800D9B2C), 2: (0x800D9070, 0x800D90D0), 3: (0x800D8D08, 0x800D8D68)}[DISC]
 def measure(name, n=300):
     if not call('pause').get('paused'): fail('no pause: put PSX_X_DEBUG_PAUSE=1 in front')
     v0 = u32(VBL); old = u32(PIC); gaps = []; last = 0

@@ -7,10 +7,10 @@ players = 2
 # Frame step: a new picture every 2 VBlanks, 25 a second (French, first level: 150 pictures in 300 VBlanks;
 # PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/route_level.py).
 exe = "disc2/SLES_039.54"
-# Two editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = French, 2 = English.
+# Three editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = French, 2 = English, 3 = American.
 # A player needs one of them. Placeholders: the launcher stores the player's own disc.
-discs = ["disc/game.cue", "disc2/game.cue"]
-disc_serials = ["SLES-03956", "SLES-03954"]
+discs = ["disc/game.cue", "disc2/game.cue", "disc3/game.cue"]
+disc_serials = ["SLES-03956", "SLES-03954", "SLUS-01485"]
 program_discs = [2]
 load_address = "0x80010000"
 entry_pc = "0x800A7114"

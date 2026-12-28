@@ -72,7 +72,7 @@ THPS4_RELEASE_VERSION="$(cat VERSION)" psxrecomp/tools/package_setup_host.sh \
   --display-name "Tony Hawk's Pro Skater 4 Recompiled" \
   --recompiler-build build-recompiler --version-env THPS4_RELEASE_VERSION \
   --exclude-dev-mods \
-  --disc-hint "your legally owned Tony Hawk's Pro Skater 4 disc, French SLES-03956 or English SLES-03954, CUE/BIN" \
+  --disc-hint "your legally owned Tony Hawk's Pro Skater 4 disc, French SLES-03956, European English SLES-03954 or American SLUS-01485, CUE/BIN" \
   "${args[@]}"
 # The framework base tracks a stale staged overlay toolchain under
 # psxrecomp/overlay_toolchain/, with an MSYS2-built psxrecomp-game.exe and

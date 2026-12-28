@@ -1,10 +1,11 @@
 Tony Hawk's Pro Skater 4 Recompiled @VERSION@
 
-Two programs in this folder, one for each edition of the disc. You need one disc.
+Three programs in this folder, one for each edition of the disc. You need one disc.
 
 1. Open the program of your disc. On Windows the names end in .exe.
    French disc, SLES-03956:  Tony_Hawk_s_Pro_Skater_4_French
-   English disc, SLES-03954: Tony_Hawk_s_Pro_Skater_4_English
+   European English disc, SLES-03954: Tony_Hawk_s_Pro_Skater_4_English
+   American disc, SLUS-01485: Tony_Hawk_s_Pro_Skater_4_American
 2. In the setup window, click "Browse Disc" and choose the .cue file of that
    disc. Its .bin file must be beside it.
 3. Click "Generate & rebuild" and wait. The game is built on your computer.

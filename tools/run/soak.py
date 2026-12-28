@@ -3,9 +3,9 @@
 When the run ends (the pause menu can end it), CROSS leads back into the level.
 Every 30 seconds: VBlanks a second, sound gaps, unknown code, code run by the interpreter, the game's memory and the computer's state, so that a
 gap can be tied to a cause or not. A change of the gap or dropped counter is written at once ("sound event"). Fails on a stop, a half minute
-under 49 VBlanks a second (the game is PAL: 50), a sound gap, unknown code, a run without sound, a skater that did not live in most half
+under 49 VBlanks a second (the European discs are PAL: 50; under 59 on the American one, NTSC: 59.8), a sound gap, unknown code, a run without sound, a skater that did not live in most half
 minutes, or a device that did not take as much sound as the run lasted (steps.SOUND_FLOOR).
-Start: tools/heavy_lock.sh thps4-soak tools/run/run.sh build-release tools/run/soak.py 30     (DISC=2 in front: the English edition)"""
+Start: tools/heavy_lock.sh thps4-soak tools/run/run.sh build-release tools/run/soak.py 30     (DISC=2 in front: the English edition, DISC=3: the American one)"""
 import random, re, subprocess
 from thps4 import *
 from steps import SOUND_FLOOR, report, sound_count as sound
@@ -52,7 +52,7 @@ while time.time() - t0 < MINUTES * 60:
           f'unknown {d["miss_total"]}  interpreted {call("dirty_ram_stats").get("insns_run")}  {memory()} MB  run {games}  {host}  output: fill {o["fill_ms"]:.0f} ms, lowest {lowest:.0f}, correction {o["correction"]:+.4f}, '
           f'longest answer {longest * 1000:.0f} ms', flush=True)
     lowest = 999.0; longest = 0.0; lived += changed(10) > 0
-    if v < 49: bad.append(f'{v:.1f} VBlanks a second at {now - t0:.0f} s')
+    if v < (59 if DISC == 3 else 49): bad.append(f'{v:.1f} VBlanks a second at {now - t0:.0f} s')
     if snd[0] != s1[0]: bad.append(f'{snd[0] - s1[0]} sound underruns before {now - t0:.0f} s')
     if d['miss_total']: bad.append('unknown code')
     if n % 4 == 0: shot(f'soak-{n // 4:02d}')

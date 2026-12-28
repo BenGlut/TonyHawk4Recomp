@@ -1,0 +1,67 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc. The American edition (60 pictures a second); game.toml is the French one, ..._English.game.toml the European English one.
+
+[game]
+name = "Tony Hawk's Pro Skater 4"
+id = "SLUS-01485"
+players = 2
+# Frame step: a new picture every 2 VBlanks, 25 a second (2 VBlanks a picture: 30 a second on this disc; measured in Europe: 150 pictures in 300 VBlanks;
+# PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-release tools/run/route_level.py).
+exe = "disc3/SLUS_014.85"
+# Three editions, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"): 1 = French, 2 = English, 3 = American.
+# A player needs one of them. Placeholders: the launcher stores the player's own disc.
+discs = ["disc/game.cue", "disc2/game.cue", "disc3/game.cue"]
+disc_serials = ["SLES-03956", "SLES-03954", "SLUS-01485"]
+program_discs = [3]
+load_address = "0x80010000"
+entry_pc = "0x800A7030"
+text_size = "0x000D4800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc3"
+bin_name = "Tony Hawk's Pro Skater 4 (USA).bin"
+cue_name = "Tony Hawk's Pro Skater 4 (USA).cue"
+boot_exe = "SLUS_014.85"
+known_sizes = [747317424]
+known_md5 = [
+  "fd4f81cd5bdf3e1e4a08c0e54abc3754",
+]
+known_sha1 = [
+  "4857b347c6aec4180311b8f1beafc281d34a254a",
+]
+known_crc32 = [
+  "41eefd0b",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs-disc3.txt"
+out_dir = "generated-disc3"
+strict = true
+
+[runtime]
+window_title = "Tony Hawk's Pro Skater 4 - American"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+# 16:9, only when the player turns the mod "Widescreen 16:9" on: the 3D is made narrower before the game sorts its shapes, so its own screen tests keep
+# what lies on the sides, and the wide picture is filled with it.
+[widescreen]
+gte_game_mode = true
+native_wide = false
+auto_ui_squash = true             # flat texts and the score keep their shape, each where it is
+auto_ui_anchor = "in_place"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "ab2bfd28453e72167c1e507fc222bd62e8ed2acc5a9efb657c2c7c82f4ec5fb5"

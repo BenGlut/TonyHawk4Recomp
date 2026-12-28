@@ -13,6 +13,9 @@ game_id = "SLES-03956"
 [[target]]
 game_id = "SLES-03954"
 
+[[target]]
+game_id = "SLUS-01485"
+
 [[feature]]
 id = "widescreen"
 name = "Widescreen 16:9"

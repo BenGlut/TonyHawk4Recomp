@@ -2,6 +2,10 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 - not released
+
+- The American disc (SLUS-01485): a third program in the same kit, 60 pictures of the console a second.
+
 ## 0.1.0 - 2026-12-28
 
 - Tony Hawk's Pro Skater 4 as native code, from the French disc (SLES-03956) or the English one (SLES-03954): one kit, one program for each disc.
