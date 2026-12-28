@@ -16,7 +16,7 @@ game_id = "SLES-03954"
 [[feature]]
 id = "widescreen"
 name = "Widescreen 16:9"
-description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. The texts and the score shown during play are a third wider than in 4:3; full-screen menus keep black sides. Seen in the College level only."
+description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. Texts and score keep their shape; the slanted tip of the score panel stands a little apart and on-screen tips are not aligned. Full-screen menus keep black sides. Seen in the College level only."
 group = "Visual"
 default_enabled = false
 

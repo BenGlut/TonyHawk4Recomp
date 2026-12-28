@@ -86,7 +86,7 @@
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | Full speed in College: 49.7 of the console's 50 steps a second on a MacBook Pro M1, two minutes without a stop. The game itself draws 25 new pictures a second, as on the console |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | The game takes about 0.1 GB while you play, without the HD textures (MacBook Pro M1, two minutes) |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **HD textures** | Made on your computer from your disc, 4 times larger, in about 7 minutes on a MacBook Pro M1 (510 MB). Over 99.7 % of the textured shapes use them in the menus tried and in College. Off by default |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **16:9** | More of the level on both sides, seen in College; the texts shown during play are a third wider. Off by default |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **16:9** | More of the level on both sides, seen in College; texts keep their shape, one corner of the score panel comes loose. Off by default |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A career saved at the end of a run, then found and loaded after restarting (French disc) |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | One per disc: French on the French disc, English on the European one. Neither offers a choice |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |

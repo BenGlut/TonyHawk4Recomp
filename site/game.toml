@@ -125,7 +125,7 @@ state = "Not tested"
 text = "Only the College level was played, by a script."
 
 [[known_issues]]
-text = "In 16:9 the texts and the score shown during play are a third wider than in 4:3."
+text = "In 16:9 the slanted tip of the score panel stands a little apart from it, and the lines of on-screen tips do not start at the same place."
 
 [[known_issues]]
 text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with macOS is not enough."

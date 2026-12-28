@@ -75,7 +75,13 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
 ## 16:9 (seen 2026-12-28, College, 4x)
 
 `mods/plugins/thps4_widescreen.c` and `[widescreen]` in both game.toml: the street is filled to both sides, no hole seen in three pictures, the skater keeps
-its proportions. The texts of the play screen are stretched by a third. Title and loading keep 4:3 with black sides.
+its proportions. Title and loading keep 4:3 with black sides.
+- Texts and score keep their shape with `auto_ui_squash = true`, `auto_ui_anchor = "in_place"` (as in Crash Bash); the engine
+  narrows axis-aligned pieces only, each run about its own centre. Seen 2026-12-28 on a Mac mini M6, 4x, with `tools/run/hud.py`.
+- Left for 0.2.0: the slanted tip of the two score panels (semi-transparent flat quad, op 2A, colour 0x0A0A0A, x 142..150 and 420..426)
+  stays in place, and the lines of on-screen tips are centred one by one. A plugin at the end of a picture would narrow the tip about
+  the panel's centre (120 and 422), as `crashbash_widescreen.c` does with its frames; it needs that function in both programs
+  (`mod_function_entry_funcs`, so both are generated again).
 
 ## Code
 
