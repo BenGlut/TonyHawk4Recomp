@@ -15,7 +15,10 @@ MOVES = [  # one move: (buttons, pictures) after one another
     [('CROSS', 30), ('TRIANGLE', 50), ('UP', 10)], [('LEFT', 18), ('UP', 20)], [('RIGHT', 18), ('UP', 20)], [('CROSS+UP', 40), ('SQUARE+UP', 8), ('UP', 30)]]
 runs = [('UP', 100)]
 while sum(n for _, n in runs) < NEED: runs += random.choices(MOVES, [3, 4, 4, 3, 3, 2, 2, 2])[0]
-over = sum(n for _, n in runs) - NEED; runs[-1] = (runs[-1][0], runs[-1][1] - over); runs = [r for r in runs if r[1] > 0]
+over = sum(n for _, n in runs) - NEED
+while over > 0:                                              # the last moves are cut until the run is NEED pictures long
+    k, n = runs.pop(); cut = min(n, over); over -= cut
+    if n > cut: runs.append((k, n - cut))
 
 def step(n):
     r = call('step', frames=n, wait=True)
