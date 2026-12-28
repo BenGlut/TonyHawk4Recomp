@@ -36,6 +36,13 @@ def alive():
         if k: frames(40)
         if names() or changed(20) < 5: return False
     return True
+LEVELS = ['College', 'San Francisco', 'Alcatraz', 'The Sewers', 'Shipyard', 'Kona Skatepark', 'London', 'Little Big World']
+def unlock_levels():
+    """For a test, never in the program: the flag the level choice reads before the careers (French program, 0x800D958C, read by the module
+    levelsel: not 0 = every level open)."""
+    if DISC != 1: fail('the address is that of the French program')
+    r = call('write_ram', addr=hex(0x800D958C), val='1')
+    if not r.get('ok'): fail(f'no write: {r}')
 def into_level():
     """From power-on into the first level, waiting on the memory: main menu (its module), the skater exists (its pointer), then the skater lives."""
     reach('mainmenu', lambda: 'mainmenu' in names(), keys='START', patience=100)

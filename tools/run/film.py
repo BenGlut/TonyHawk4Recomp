@@ -31,7 +31,7 @@ def state(op):
         if time.time() > end: fail(f'state {op} never happened')
         time.sleep(0.02)
 def tap(): return call('audio_wav', path=f'{W}/logs/one.wav', tap=0, start=-1, count=1)['tap_total']
-def play(pictures):
+def play(pictures, into=FRAMES):
     """the run from the save state -> how it ends, the sound samples from its first picture to its last"""
     state('load'); at = 0; a = tap()
     for keys, n in runs:
@@ -39,7 +39,7 @@ def play(pictures):
         if pictures:
             for _ in range(n):
                 step(1)
-                if at % EVERY == 0 and not call('screenshot_hires', path=f'{FRAMES}/f{at:04d}.png').get('ok'): fail('no picture')
+                if at % EVERY == 0 and not call('screenshot_hires', path=f'{into}/f{at:04d}.png').get('ok'): fail('no picture')
                 at += 1
         else: step(n)
     b = tap(); p = u32(SKATER); end = ram(p, 0x40).hex(), tuple(names()); put(1); return end, a, b
@@ -49,6 +49,12 @@ r = call('pause')
 if not r.get('ok'): fail(f'{r} (PSX_X_DEBUG_PAUSE=1 is missing)')
 step(100); state('save'); state('load'); step(100)      # the first load of a run of the program does not replay the same
 seen, _, _ = play(True)
+if os.environ.get('COMPARE') == '1':        # the same instants a second time, with the disc's own textures (GAME_HD=<pack> first)
+    os.makedirs(f'{OUT}/original', exist_ok=True)
+    if not call('hd_textures', replacements=0).get('ok'): fail('HD textures cannot be turned off')
+    plain = play(True, f'{OUT}/original')[0]
+    call('hd_textures', replacements=1)
+    if plain != seen: fail('the pictures with the original textures are not of the same play')
 again, a, b = play(False)
 say('filmed, then played again:', 'the same end' if seen == again else 'NOT the same end', 'samples', a, b)
 r = call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b - a))
