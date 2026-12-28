@@ -103,7 +103,7 @@ far you get: [open an issue](https://github.com/BenGlut/TonyHawk4Recomp/issues) 
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| **Played by a script** | Built and checked automatically, not yet played | Built automatically, not yet played |
+| **Played by a script** | Built and checked automatically, not yet played | Installed and started by a script, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/TonyHawk4Recomp/releases/latest)**. Unzip yours into a
 folder of its own, for example `Documents/TonyHawk4`.

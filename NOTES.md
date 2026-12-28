@@ -83,6 +83,8 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
   voices + music x volumes (`tools/run/music.py`, then `tools/run/music_check.py logs/music ISO/*.bin`; needs `build.sh measure`).
 - Sound gaps are measured on the computer's own device (`SOUND=real`, volume 0). The stand-in device of the tests (dummy) can read 1 % fast, more than
   the port corrects for (0.5 %): it then shows a gap about every 22 s that no player hears.
+- Linux, 2026-12-28, the kit of 4fb72fc in a container on a Mac mini M4: setup, build, launcher (disc verified, OpenBIOS), then the game's opening films
+  to frame 6238; 99.99 % of the game's instructions native. No level played on Linux.
 - With the HD textures at 4x, Mac mini M4, 5 minutes in College: no gap, 49.75 VBlanks a second, about 0.9 GB (0.2 GB without).
 
 ## 16:9 (seen 2026-12-28, College, 4x)
