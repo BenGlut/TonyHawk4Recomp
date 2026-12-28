@@ -27,9 +27,9 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
-memory = ""
-measured_on = ""
+time = "about 2 minutes"
+memory = "about 0.2 GB"
+measured_on = "Mac mini M4"
 
 [systems]
 macos = "played"
@@ -107,11 +107,11 @@ state = "A split-screen game started by a script with two pads, on macOS"
 
 [[status]]
 area = "HD textures"
-state = "Over 99.7 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script on a MacBook Pro (M1) at 4x; not looked at by a person"
+state = "Over 99.7 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script at 4x on both discs; not looked at by a person"
 
 [[status]]
 area = "Speed"
-state = "As on the console: 25 new pictures a second, measured for two minutes in College on a MacBook Pro (M1)"
+state = "As on the console: 25 new pictures a second; 30 minutes in College by script, from the kit, without a stop or a gap in the sound, on a Mac mini (M4)"
 
 [[status]]
 area = "The other levels, the skater editor, the park editor, the films"
