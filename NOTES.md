@@ -71,6 +71,16 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
 
 - Count of 2026-12-28 (first full pack, 8,848 pictures, 510 MB, 429 s on the M1), 4x: main menu, choice of skater, loading, College and pause 99.9 to 100 %
   of the textured draws with HD, choice of level 99.8 %, start screen 75 % (a small letter).
+- Count of both discs, 2026-12-28, Mac mini M6, 4x, the kit's code, each disc with the pack made from that disc (French 8,848 pictures, English 9,484):
+  every scene 99.7 to 100 %, except the start screen (French 84 %, English 63 %: one small letter the game writes while it runs). The English disc with
+  the French pack draws 69 to 99 %: its texts are other pictures. Table in `docs/hd-coverage.json`.
+- Without the index pictures (pass 1 only), the French menus draw 96 to 98 % with HD: the game gives a few palettes that are not on the disc.
+
+## Sound
+
+- The music comes from COMPILED.XA (file 1, channels 0 to 7). In College the game sets the CD drive to 75 of 128 (-4.6 dB); what the port receives is the
+  disc's signal (likeness 1.0000) and leaves at the level the game sets: disc -14.14 dB, received -18.78 dB, chip output and speakers within 0.05 dB of
+  voices + music x volumes (`tools/run/music.py`, then `tools/run/music_check.py logs/music ISO/*.bin`; needs `build.sh measure`).
 
 ## 16:9 (seen 2026-12-28, College, 4x)
 
