@@ -76,7 +76,7 @@
 | <img src="docs/screenshots/title.jpg" alt="The title screen"> | <img src="docs/screenshots/menu.jpg" alt="The main menu of the French disc"> | <img src="docs/screenshots/levels.jpg" alt="The choice of the level"> |
 | <img src="docs/screenshots/college.jpg" alt="The street of the College level"> | <img src="docs/screenshots/two.jpg" alt="Two players on a screen split in two"> | <img src="docs/screenshots/save.jpg" alt="The end of a run, with the line that saves the career"> |
 
-<p align="center"><sub>Pictures from this port, at four times the original resolution (4x), a new player's setting.</sub></p>
+<p align="center"><sub>Pictures from this port, at four times the original resolution (4x), a new player's setting. The HD textures are on; they are off until you turn them on.</sub></p>
 
 ## What works
 
