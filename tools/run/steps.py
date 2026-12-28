@@ -24,7 +24,8 @@ def say(*a): print(f'{time.time() - T0:6.1f}s frame {frame()}', *a, flush=True)
 def shot(name):
     global _n; _n += 1; p = f'{OUT}/{_n:03d}-{name}.png'
     if os.path.exists(p): os.remove(p)
-    picture(p); end = time.time() + 5; asked = None                                      # the game writes it with its next picture
+    if not (os.environ.get('HIRES') and name != 'look' and call('screenshot_hires', path=p).get('ok')): picture(p)   # HIRES=1: at the internal resolution, for the screenshots
+    end = time.time() + 5; asked = None                                      # the game writes it with its next picture
     while time.time() < end:
         if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return p
         # The window does not draw again a screen that does not change, so no window picture comes: take the game's video memory instead.

@@ -9,12 +9,12 @@ Start: tools/heavy_lock.sh thps4-soak tools/run/run.sh build-release tools/run/s
 import random, re, subprocess
 from thps4 import *
 from steps import SOUND_FLOOR, report, sound_count as sound
-from dbg import LONGEST
+from dbg import LONGEST, PORT
 
 MINUTES = float(sys.argv[1]) if len(sys.argv) > 1 else 30; random.seed(2002)
 into_level()
 def memory():
-    pid = subprocess.check_output(['lsof', '-t', '-iTCP:4385', '-sTCP:LISTEN'], text=True).split()[0]
+    pid = subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]
     return int(subprocess.check_output(['ps', '-o', 'rss=', '-p', pid], text=True)) // 1024
 
 def machine(before):
