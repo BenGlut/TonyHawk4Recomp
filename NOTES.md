@@ -128,6 +128,7 @@ its proportions. Title and loading keep 4:3 with black sides.
 - The 0.1.0 kit installed on a Mac mini M4 and played (career saved, save state in slot 1), then the 0.2.0 zip over the folder: the wizard says it holds
   0.1.0, "Generate & rebuild" took 60 s, memory cards, save state and `settings.toml` were byte for byte the same, the old state loaded and the skater
   moved, the career was listed and loaded (`tools/run/player.sh`, modes setup / play / state / reload).
+- The same zip into an empty folder, the American disc (C80): built in 115 s, into College, 0 unknown dispatches of 4.18 million.
 - The save states are in `saves/openbios/`, named after the entry address of the program: one program does not read another's.
 - Known: building the three programs of a kit side by side can fail once on macOS ("Error copying file ... build-ci/assets/img/"): the asset staging of
   the three link steps runs at the same time. Running the build again completes it; a player builds one program only and is not concerned. A link job
