@@ -81,6 +81,9 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
 - The music comes from COMPILED.XA (file 1, channels 0 to 7). In College the game sets the CD drive to 75 of 128 (-4.6 dB); what the port receives is the
   disc's signal (likeness 1.0000) and leaves at the level the game sets: disc -14.14 dB, received -18.78 dB, chip output and speakers within 0.05 dB of
   voices + music x volumes (`tools/run/music.py`, then `tools/run/music_check.py logs/music ISO/*.bin`; needs `build.sh measure`).
+- Sound gaps are measured on the computer's own device (`SOUND=real`, volume 0). The stand-in device of the tests (dummy) can read 1 % fast, more than
+  the port corrects for (0.5 %): it then shows a gap about every 22 s that no player hears.
+- With the HD textures at 4x, Mac mini M4, 5 minutes in College: no gap, 49.75 VBlanks a second, about 0.9 GB (0.2 GB without).
 
 ## 16:9 (seen 2026-12-28, College, 4x)
 

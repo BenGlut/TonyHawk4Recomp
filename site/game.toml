@@ -28,7 +28,7 @@ linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
 time = "about 2 minutes"
-memory = "about 0.2 GB"
+memory = "about 0.2 GB, 0.9 GB with the HD textures"
 measured_on = "Mac mini M4"
 
 [systems]
