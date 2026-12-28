@@ -22,10 +22,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/college.jpg" alt="A skater rolls down the street of the College level" width="760">
+  <img src="docs/readme/hero.webp" alt="A skater jumps, grinds and flips the board in the College level" width="760">
 </p>
 
-<p align="center"><sub>Recorded from this port.</sub></p>
+<p align="center"><sub>Recorded from this port, at 4x with the HD textures on.</sub></p>
 
 <div align="center">
 
