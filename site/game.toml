@@ -14,7 +14,7 @@ after_build = ["Confirm BIOS and Disc", "PLAY"]
 cue = 1
 bin = 1
 chd = false
-note = ""
+note = "That is the French disc. For the English disc (SLES-03954), open Tony_Hawk_s_Pro_Skater_4_English instead in step 4. One disc is enough."
 
 [exe]
 macos = "Tony_Hawk_s_Pro_Skater_4_French"
