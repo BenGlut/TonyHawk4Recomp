@@ -4,7 +4,7 @@
 #   wide   16:9 with HD at 4x: career, level, end of the run, save; then two players       routes   English level; 4:3 with HD at 4x: the same two runs
 cd "$(dirname "$0")/../.." || exit 1; mkdir -p logs
 C=psxrecomp/recompiler/build/CMakeCache.txt; [ ! -f $C ] || grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$PWD/" $C || rm -rf psxrecomp/recompiler/build    # copied from another computer
-for d in 1 2; do
+for d in $(sed -n 's/^  \([0-9]\)) CFG=.*/\1/p' tools/run/env.sh); do      # every disc of env.sh
   DISC=$d tools/run/generate.sh > logs/farm-gen$d.txt 2>&1 && DISC=$d tools/run/build.sh > logs/farm-build$d.txt 2>&1 || { echo "disc $d: not built"; tail -15 logs/farm-gen$d.txt logs/farm-build$d.txt; exit 1; }
 done
 grep -l 'will run interpreted' logs/farm-build*.txt && { echo "the overlay compiler was not made"; exit 1; }

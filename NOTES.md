@@ -16,6 +16,17 @@
 - Both programs have 2,319 functions in the same order, 2,307 of the same shape. `tools/study/two_programs.py <A> <B> <address>` gives an address of
   one in the other, so what is found in one is not studied again. gp: 0x800D5F5C / 0x800D546C.
 
+### To add a disc
+
+1. `ISO/<edition>/` with the image; `probe_disc.py` gives `Tony_Hawk_s_Pro_Skater_4_<Edition>.game.toml` and `seeds/ghidra_funcs-disc<n>.txt`
+   (`out_dir = "generated-disc<n>"`, `[prepare_disc] out_dir = "disc<n>"`, `program_discs = [n]`). `discs` and `disc_serials` list every disc in every config.
+2. One line each: `CMakeLists.txt` (last lines), `tools/run/env.sh`, the addresses in `tools/run/thps4.py` (`tools/study/two_programs.py`), and a `[[target]]`
+   in the manifests of `mods/preloaded/packages`.
+3. Texts: README, `site/game.toml`, `packaging/release/START_HERE.txt`, the disc hint of `scripts/package_setup_kit.sh`.
+
+The kit's packaging and its checks, git's ignore list, the HD tool and `tools/run/farm.sh` find a new disc by themselves. An HD pack serves every edition;
+`tools/run/hd_count.py` says what it lacks on a new one. An American disc runs at 60 Hz: 50 is written in the texts, and the scripts wait in pictures.
+
 ## Seen in the running game
 
 - French, 2026-12-27, macOS (M1): logos, main menu, new career, level choice, College played for a few seconds, pause menu; texts in French; 0 unknown

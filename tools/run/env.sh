@@ -12,5 +12,5 @@ export DISC="${DISC:-1}"
 case "$DISC" in
   1) CFG=game.toml; EXE=Tony_Hawk_s_Pro_Skater_4_French; TARGET=psx-runtime; CUE="$(ls ISO/*.cue | head -1)" ;;
   2) CFG=Tony_Hawk_s_Pro_Skater_4_English.game.toml; EXE=Tony_Hawk_s_Pro_Skater_4_English; TARGET=psx-runtime-english; CUE="$(ls ISO/Europe/*.cue | head -1)" ;;
-  *) echo "DISC is 1 or 2" >&2; exit 2 ;;
+  *) echo "no disc $DISC in tools/run/env.sh" >&2; exit 2 ;;
 esac

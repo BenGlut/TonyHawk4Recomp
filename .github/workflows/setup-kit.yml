@@ -83,13 +83,15 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated(-disc2)?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tony Hawk.s Pro Skater 4 \((France|Europe)\).*\.(bin|cue)$|(^|/)(BAILS01\.STR|BAILS02\.STR|CD\.WAD|COMPILED\.XA|HAWK\.STR|INTRO\.STR|KONA\.STR|MULLEN\.STR|PAD\.DAT|SLES_039\.5[46]|STEAMER\.STR|THOMAS\.STR|THPS4\.JSP)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc[0-9])?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tony Hawk.s Pro Skater 4 \([^)]+\).*\.(bin|cue)$|(^|/)(BAILS01\.STR|BAILS02\.STR|CD\.WAD|COMPILED\.XA|HAWK\.STR|INTRO\.STR|KONA\.STR|MULLEN\.STR|PAD\.DAT|S[CL][EU]S_[0-9]{3}\.[0-9]{2}|STEAMER\.STR|THOMAS\.STR|THPS4\.JSP)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
           grep -q '^Tony_Hawk_s_Pro_Skater_4_French$' kit-files.txt
-          grep -q '^Tony_Hawk_s_Pro_Skater_4_English$' kit-files.txt
-          grep -q '^Tony_Hawk_s_Pro_Skater_4_English.game.toml$' kit-files.txt
+          for f in Tony_Hawk_s_Pro_Skater_4_*.game.toml; do      # the programs of the other editions
+            grep -q "^${f%.game.toml}\$" kit-files.txt
+            grep -q "^$f\$" kit-files.txt
+          done
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 
@@ -180,13 +182,15 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           python -c "import sys, zipfile; print(chr(10).join(zipfile.ZipFile(sys.argv[1]).namelist()))" "${Z}" | tr -d '\r' > kit-files.txt
-          if grep -E -i '^generated(-disc2)?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tony Hawk.s Pro Skater 4 \((France|Europe)\).*\.(bin|cue)$|(^|/)(BAILS01\.STR|BAILS02\.STR|CD\.WAD|COMPILED\.XA|HAWK\.STR|INTRO\.STR|KONA\.STR|MULLEN\.STR|PAD\.DAT|SLES_039\.5[46]|STEAMER\.STR|THOMAS\.STR|THPS4\.JSP)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc[0-9])?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tony Hawk.s Pro Skater 4 \([^)]+\).*\.(bin|cue)$|(^|/)(BAILS01\.STR|BAILS02\.STR|CD\.WAD|COMPILED\.XA|HAWK\.STR|INTRO\.STR|KONA\.STR|MULLEN\.STR|PAD\.DAT|S[CL][EU]S_[0-9]{3}\.[0-9]{2}|STEAMER\.STR|THOMAS\.STR|THPS4\.JSP)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
           grep -q '^Tony_Hawk_s_Pro_Skater_4_French.exe$' kit-files.txt
-          grep -q '^Tony_Hawk_s_Pro_Skater_4_English.exe$' kit-files.txt
-          grep -q '^Tony_Hawk_s_Pro_Skater_4_English.game.toml$' kit-files.txt
+          for f in Tony_Hawk_s_Pro_Skater_4_*.game.toml; do      # the programs of the other editions
+            grep -q "^${f%.game.toml}.exe\$" kit-files.txt
+            grep -q "^$f\$" kit-files.txt
+          done
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 
@@ -256,13 +260,15 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated(-disc2)?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tony Hawk.s Pro Skater 4 \((France|Europe)\).*\.(bin|cue)$|(^|/)(BAILS01\.STR|BAILS02\.STR|CD\.WAD|COMPILED\.XA|HAWK\.STR|INTRO\.STR|KONA\.STR|MULLEN\.STR|PAD\.DAT|SLES_039\.5[46]|STEAMER\.STR|THOMAS\.STR|THPS4\.JSP)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc[0-9])?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Tony Hawk.s Pro Skater 4 \([^)]+\).*\.(bin|cue)$|(^|/)(BAILS01\.STR|BAILS02\.STR|CD\.WAD|COMPILED\.XA|HAWK\.STR|INTRO\.STR|KONA\.STR|MULLEN\.STR|PAD\.DAT|S[CL][EU]S_[0-9]{3}\.[0-9]{2}|STEAMER\.STR|THOMAS\.STR|THPS4\.JSP)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
           grep -q '^Tony_Hawk_s_Pro_Skater_4_French$' kit-files.txt
-          grep -q '^Tony_Hawk_s_Pro_Skater_4_English$' kit-files.txt
-          grep -q '^Tony_Hawk_s_Pro_Skater_4_English.game.toml$' kit-files.txt
+          for f in Tony_Hawk_s_Pro_Skater_4_*.game.toml; do      # the programs of the other editions
+            grep -q "^${f%.game.toml}\$" kit-files.txt
+            grep -q "^$f\$" kit-files.txt
+          done
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 
