@@ -123,6 +123,13 @@ its proportions. Title and loading keep 4:3 with black sides.
 - Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
 - When one loads below 0x800E5000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
 
+## Films
+
+- 21 films on each disc: the four of the start (`ACTIV`, `LOGO`, `VVLOGO`, `INTRO`) and 17 skaters' films in `X/`, locked until the career earns them.
+- The French program's film table is at 0x800C54AC, 36 bytes an entry: file name, a second name, width 320 and flags, frame count and height 240, and
+  the player's settings. Entries 0 to 3 are the films of the start, 4 to 15 name level films that are not on the disc, 16 to 32 the skaters' films.
+- `tools/run/films.py` copies four locked entries over the four of the start before the game plays them, so the game's own player runs them.
+
 ## Update and kits (0.2.0, 2026-12-28)
 
 - The 0.1.0 kit installed on a Mac mini M4 and played (career saved, save state in slot 1), then the 0.2.0 zip over the folder: the wizard says it holds
