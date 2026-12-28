@@ -27,7 +27,7 @@
 The kit's packaging and its checks, git's ignore list, the HD tool and `tools/run/farm.sh` find a new disc by themselves. An HD pack serves every edition;
 `tools/run/hd_count.py` says what it lacks on a new one. An American disc runs at 60 Hz: 50 is written in the texts, and the scripts wait in pictures.
 
-### The American disc (read only, nothing built yet; meant for 0.2.0)
+### The American disc (third program since 0.2.0)
 
 - SLUS-01485: one data track of 747,317,424 bytes, MD5 fd4f81cd5bdf3e1e4a08c0e54abc3754, SHA-1 4857b347c6aec4180311b8f1beafc281d34a254a. Program SLUS_014.85:
   load 0x80010000, entry 0x800A7030, size 0xD4800, gp 0x800D51B4.
@@ -37,6 +37,11 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
   No other language found in the program; the screen was not looked at.
 - 2,318 functions, 2,290 of the shape they have in the English edition. Addresses (English -> American): module list 0x800D5774 -> 0x800D54BC, skater
   0x800D8CBC -> 0x800D8954, VBlank counter 0x800D9070 -> 0x800D8D08, WaitVBlanks 0x800526FC -> 0x8005264C, name hash 0x80024D0C -> 0x80024D00.
+- Run 2026-12-28 by script (`route_level.py`, `screens.py`): the menus in English, into College, no unknown dispatch in 4.2 million calls, no
+  "will run interpreted" at the build. On a first run 11.8 % of the instructions were interpreted (overlays not yet seen).
+- 30 minutes in College from the source build, Mac mini M4, real sound device at volume 0 (0.2.0, d3cbfc24): 60.00 VBlanks a second, slowest half
+  minute 59.97, no sound gap, no unknown dispatch, 202 to 210 MB, 6.9 million instructions interpreted, all before the first half minute. HD pack:
+  9,366 pictures (579 MB) in 194 s on the same Mac.
 - 60 Hz: the same waits as in Europe (2 VBlanks in the main loop), so 30 new pictures a second where the European discs give 25. Counters of a second go from 25 to 30, delays
   from 416 / 208 / 624 to 500 / 250 / 750, the picture from 256 to 240 lines, with the texts placed for it.
 - Copy protection: five words on the disc look like a write to debug register 3. They sit at the same places in the same files on all three discs, all in films, sound or
@@ -96,10 +101,11 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
 its proportions. Title and loading keep 4:3 with black sides.
 - Texts and score keep their shape with `auto_ui_squash = true`, `auto_ui_anchor = "in_place"` (as in Crash Bash); the engine
   narrows axis-aligned pieces only, each run about its own centre. Seen 2026-12-28 on a Mac mini M6, 4x, with `tools/run/hud.py`.
-- Left for 0.2.0: the slanted tip of the two score panels (semi-transparent flat quad, op 2A, colour 0x0A0A0A, x 142..150 and 420..426)
-  stays in place, and the lines of on-screen tips are centred one by one. A plugin at the end of a picture would narrow the tip about
-  the panel's centre (120 and 422), as `crashbash_widescreen.c` does with its frames; it needs that function in both programs
-  (`mod_function_entry_funcs`, so both are generated again).
+- The slanted tip of the two score panels (semi-transparent flat quad, op 2A, colour 0x0A0A0A, x 142..150 and 420..426) is not inside its panel, so
+  the engine leaves it where it was. The plugin finds the two shapes in the drawing lists at each picture, moves them (x + 40 left, - 31 right) and tags them
+  to the screen's edge with `psx_mod_anchor_hud_primitive`, so the engine's own squash lands them against the narrowed panel. No function hook, so nothing
+  is generated again. Seen on the American and French discs, 2026-12-28.
+- Left: the lines of on-screen tips are centred one by one.
 
 ## Code
 

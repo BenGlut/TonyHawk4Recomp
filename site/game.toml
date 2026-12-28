@@ -3,9 +3,9 @@ id = "tony-hawk-s-pro-skater-4"
 name = "Tony Hawk's Pro Skater 4 Recompiled"
 original = "Tony Hawk's Pro Skater 4"
 year = 2002
-serial = "SLES-03956"   # French; the English edition is SLES-03954 (its program: Tony_Hawk_s_Pro_Skater_4_English)
-region = "Europe (PAL)"
-languages = ["en", "fr"]   # one per disc: the French disc has French only, the English disc English only
+serial = "SLES-03956"   # French; English: SLES-03954 (program …_English) and SLUS-01485, American (program …_American)
+region = "Europe (PAL), America (NTSC)"
+languages = ["en", "fr"]   # one per disc: the French disc has French only, the English and American discs English only
 summary = "Tony Hawk's Pro Skater 4, from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
@@ -14,7 +14,7 @@ after_build = ["Confirm BIOS and Disc", "PLAY"]
 cue = 1
 bin = 1
 chd = false
-note = "That is the French disc. For the English disc (SLES-03954), open Tony_Hawk_s_Pro_Skater_4_English instead in step 4. One disc is enough."
+note = "That is the French disc. For the European English disc (SLES-03954) open Tony_Hawk_s_Pro_Skater_4_English in step 4, for the American one (SLUS-01485) Tony_Hawk_s_Pro_Skater_4_American. One disc is enough."
 
 [exe]
 macos = "Tony_Hawk_s_Pro_Skater_4_French"
@@ -95,7 +95,7 @@ action = "Pause"
 
 [[status]]
 area = "Menus, new career, College level, end of a run"
-state = "Run by test scripts on macOS with the French disc, not played by a person; with the English disc, the menus and the College level"
+state = "Run by test scripts on macOS with the French disc, not played by a person; with the English and American discs, the menus and the College level"
 
 [[status]]
 area = "Saving and loading on the memory card"
@@ -107,11 +107,11 @@ state = "A split-screen game started by a script with two pads, on macOS"
 
 [[status]]
 area = "HD textures"
-state = "Over 99.7 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script at 4x on both discs; not looked at by a person"
+state = "Over 99.5 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script at 4x on the French, English and American discs; not looked at by a person"
 
 [[status]]
 area = "Speed"
-state = "As on the console: 25 new pictures a second; 30 minutes in College by script, from the kit, without a stop or a gap in the sound, on a Mac mini (M4)"
+state = "As on the console: 25 new pictures a second, 30 on the American disc; 30 minutes in College by script without a stop or a gap in the sound, on a Mac mini (M4), French disc (0.1.0) and American disc (0.2.0)"
 
 [[status]]
 area = "The other levels, the skater editor, the park editor, the films"
@@ -125,7 +125,7 @@ state = "Not tested"
 text = "Only the College level was played, by a script."
 
 [[known_issues]]
-text = "In 16:9 the slanted tip of the score panel stands a little apart from it, and the lines of on-screen tips do not start at the same place."
+text = "In 16:9 the lines of on-screen tips do not start at the same place."
 
 [[known_issues]]
 text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with macOS is not enough."

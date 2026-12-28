@@ -1,10 +1,10 @@
-First version. The game is built on your computer from your own disc image: France (SLES-03956, in French) or Europe (SLES-03954, in English). One kit holds a program for each disc. No game data is included.
+The American disc, and the score panel in 16:9. The game is built on your computer from your own disc image: France (SLES-03956, in French), Europe (SLES-03954, in English) or America (SLUS-01485, in English). One kit holds a program for each disc. No game data is included.
 
-- Run by a script on macOS (Apple Silicon): the menus, a new career, the College level, the end of a run, a career saved on the memory card, then found and loaded after a restart (French disc); a two-player game started on a split screen (French disc); the menus and the College level (English disc).
-- 30 minutes in College on a Mac mini M4: the original speed (49.75 fields a second), no gap in the sound, about 0.2 GB of memory. Five short gaps came while the game was starting, before the level. An earlier run on a computer busy with other work had one gap after 25 minutes.
-- HD textures, off by default: made on your computer from your disc in about 7 minutes on a MacBook Pro M1, 510 MB. They cover over 99.7 % of the textured shapes in the menus tried and in College; the start screen keeps some original pictures.
-- 16:9, off by default. The slanted tip of the score panel stands a little apart from it.
-- No person has played it yet, and no real controller was tried. The other levels, the two editors and the films were not checked.
-- Linux: installed from the kit on Ubuntu 24.04, the opening films were seen, no level was played. Windows: built and checked automatically, not played.
+- New: the American disc. Run by a script on a Mac mini M4: the menus and the College level; 30 minutes there at 60.00 of the console's 60 fields a second (slowest half minute 59.97), no gap in the sound on the computer's own sound device, about 0.2 GB of memory.
+- New: HD textures from the American disc, 9,366 pictures, made in about 3 minutes on a Mac mini M4, 580 MB. They cover over 99.5 % of the textured shapes in the menus tried and in College; the start screen keeps some original pictures. Off by default.
+- 16:9: the slanted tip of the two score panels now follows its panel (seen on the French and American discs). Off by default.
+- To update from 0.1.0: unzip over your folder, open the program of your disc and click Generate & rebuild. Your saves and settings stay.
+- No person has played it yet, and no real controller was tried. The other levels, the two editors and the films were not checked. A save made with one disc is not read by another one's program.
+- Linux and Windows: built and checked automatically; this version was not played there.
 
-Unzip into a new folder, open the program of your disc and follow the setup window. Details: README.md.
+Unzip into a folder, open the program of your disc and follow the setup window. Details: README.md.

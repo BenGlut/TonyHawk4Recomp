@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.2.0 - not released
+## 0.2.0 - 2026-12-28
 
 - The American disc (SLUS-01485): a third program in the same kit, 60 pictures of the console a second.
 - 16:9: the slanted tip of the two score panels now follows its panel.

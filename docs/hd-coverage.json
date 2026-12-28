@@ -1,39 +1,39 @@
 {
- "version": "0.1.0",
- "where": "Mac mini M6, macOS, OpenGL 4x, both passes; a script played. Program built from the source of the kit (commit c9cc5e9); each disc with the pack made from that disc (French 8848 pictures, English 9484)",
+ "version": "0.2.0",
+ "where": "Mac mini M4, macOS, OpenGL 4x, both passes; a script played. French and American discs counted with 0.2.0, each with the pack made from that disc (8848 and 9366 pictures). The English scenes are those of 0.1.0 (Mac mini M6, 9484 pictures): the pack tool and its pictures are unchanged",
  "counter": "applied_draws",
  "scenes": {
   "start screen, French disc": [
-   509,
+   458,
    608
   ],
   "main menu, French disc": [
-   33522,
-   33522
+   33300,
+   33300
   ],
   "choice of the skater, French disc": [
-   11792,
-   11792
+   12810,
+   12810
   ],
   "choice of the level, French disc": [
-   15230,
-   15264
+   15452,
+   15486
   ],
   "loading, French disc": [
-   31780,
-   31784
+   39066,
+   39070
   ],
   "College, French disc": [
-   208071,
-   208086
+   208575,
+   208590
   ],
   "College, further, French disc": [
-   354819,
-   354829
+   338852,
+   338856
   ],
   "pause, French disc": [
-   63602,
-   63612
+   83323,
+   83329
   ],
   "start screen, English disc": [
    160,
@@ -66,6 +66,38 @@
   "pause, English disc": [
    78379,
    78385
+  ],
+  "start screen, American disc": [
+   402,
+   496
+  ],
+  "main menu, American disc": [
+   30200,
+   30200
+  ],
+  "choice of the skater, American disc": [
+   9571,
+   9571
+  ],
+  "choice of the level, American disc": [
+   11456,
+   11498
+  ],
+  "loading, American disc": [
+   31687,
+   31691
+  ],
+  "College, American disc": [
+   166446,
+   166486
+  ],
+  "College, further, American disc": [
+   356995,
+   356999
+  ],
+  "pause, American disc": [
+   88862,
+   88866
   ]
  },
  "files": {
@@ -81,6 +113,6 @@
   "both": 4201,
   "first_only": 4647,
   "original": 1,
-  "why": "French pack. 232 drawings under 64 texels (letters) have too few dots for the AI; 4415 index pictures, used when the game gives colours that are not on the disc, are drawn by pass 1 alone because the AI works on colours. English pack: 4523 both, 4961 first pass only"
+  "why": "French pack. 232 drawings under 64 texels (letters) have too few dots for the AI; 4415 index pictures, used when the game gives colours that are not on the disc, are drawn by pass 1 alone because the AI works on colours. English pack: 4523 both, 4961 first pass only. American pack: 4470 both, 4896 first pass only"
  }
 }

@@ -37,7 +37,7 @@
 
 <p align="center">
 
-**Languages in the game:** 🇫🇷 French on the French disc (SLES-03956) · 🇬🇧 English on the European disc (SLES-03954)
+**Languages in the game:** 🇫🇷 French on the French disc (SLES-03956) · 🇬🇧 English on the European disc (SLES-03954) · 🇺🇸 English on the American disc (SLUS-01485)
 
 </p>
 
@@ -82,13 +82,13 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | By scripts, on macOS: a new career, the College level, the end of a run, a two-player game on a split screen (French disc); the menus and the College level (English disc) |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | Full speed in College: 49.75 of the console's 50 steps a second on a Mac mini M4, 30 minutes without a stop and without a gap in the sound. The game itself draws 25 new pictures a second, as on the console |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | By scripts, on macOS: a new career, the College level, the end of a run, a two-player game on a split screen (French disc); the menus and the College level (English and American discs) |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | Full speed in College: 49.75 of the console's 50 steps a second on a Mac mini M4, 30 minutes without a stop and without a gap in the sound (French disc). The American disc: 60.00 of the console's 60 steps a second, 30 minutes on the same Mac, without a gap. The game itself draws 25 new pictures a second (30 on the American disc), as on the console |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | The game takes about 0.2 GB while you play (Mac mini M4, 30 minutes), about 0.9 GB with the HD textures (Mac mini M4, 5 minutes) |
-| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **HD textures** | Made on your computer from your disc, 4 times larger, in about 7 minutes on a MacBook Pro M1 (510 MB). Over 99.7 % of the textured shapes use them in the menus tried and in College. Off by default |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **16:9** | More of the level on both sides, seen in College; texts keep their shape, one corner of the score panel comes loose. Off by default |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **HD textures** | Made on your computer from your disc, 4 times larger, in about 7 minutes on a MacBook Pro M1 (510 MB; American disc: about 3 minutes on a Mac mini M4, 580 MB). Over 99.5 % of the textured shapes use them in the menus tried and in College. Off by default |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **16:9** | More of the level on both sides, seen in College; texts and the score panels keep their shape. Off by default |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A career saved at the end of a run, then found and loaded after restarting, with the program built from the kit (French disc) |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | One per disc: French on the French disc, English on the European one. Neither offers a choice |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | One per disc: French on the French disc, English on the European and American ones. None offers a choice |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. Only scripts have played it, on macOS (Apple Silicon); no person has played it yet, and a real controller
@@ -110,12 +110,13 @@ folder of its own, for example `Documents/TonyHawk4`.
 
 ### 2. Have your disc image ready
 
-One of these two discs, as a `.cue` file with its `.bin` file beside it:
+One of these three discs, as a `.cue` file with its `.bin` file beside it:
 
 | Disc | Number on the disc | Language | Program to open in step 4 |
 |---|---|---|---|
 | France | **SLES-03956** | French only | `Tony_Hawk_s_Pro_Skater_4_French` |
 | Europe | **SLES-03954** | English only | `Tony_Hawk_s_Pro_Skater_4_English` |
+| America | **SLUS-01485** | English only | `Tony_Hawk_s_Pro_Skater_4_American` |
 
 To make an image from your own disc, use [redumper](https://github.com/superg/redumper) with a CD drive.
 
@@ -139,8 +140,8 @@ brew install cmake ninja python
 
 ### 4. Start the game and let it build itself
 
-1. In the folder you unzipped, open the program of your disc: **`Tony_Hawk_s_Pro_Skater_4_French`** or
-   **`Tony_Hawk_s_Pro_Skater_4_English`** (on Windows the names end in `.exe`).
+1. In the folder you unzipped, open the program of your disc: **`Tony_Hawk_s_Pro_Skater_4_French`**,
+   **`Tony_Hawk_s_Pro_Skater_4_English`** or **`Tony_Hawk_s_Pro_Skater_4_American`** (on Windows the names end in `.exe`).
 2. In the setup window, click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
 3. Click **Generate & rebuild…** and wait a few minutes: the first build is the long one.
 4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
@@ -180,7 +181,7 @@ Every key can be changed in the launcher's **Controller** page.
 <details>
 <summary><b>The build does not accept my disc</b></summary>
 
-Two discs are supported: SLES-03956 (France) and SLES-03954 (Europe, English). Choose the `.cue` file, not a `.bin`, keep the `.bin`
+Three discs are supported: SLES-03956 (France), SLES-03954 (Europe, English) and SLUS-01485 (America). Choose the `.cue` file, not a `.bin`, keep the `.bin`
 file in the same folder with its name unchanged, and open the program that matches your disc.
 </details>
 
@@ -218,8 +219,8 @@ python3 psxrecomp/psxrecomp_cli.py generate --config game.toml --project-root . 
 python3 psxrecomp/psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --target psx-runtime --exe-basename Tony_Hawk_s_Pro_Skater_4_French
 ```
 
-For the English disc: the configuration `Tony_Hawk_s_Pro_Skater_4_English.game.toml`, with `--target psx-runtime-english` and
-`--exe-basename Tony_Hawk_s_Pro_Skater_4_English`.
+For the other discs, the configuration and target of each: `Tony_Hawk_s_Pro_Skater_4_English.game.toml` with `--target psx-runtime-english`,
+`Tony_Hawk_s_Pro_Skater_4_American.game.toml` with `--target psx-runtime-american`, and `--exe-basename` the name of the program.
 
 ## Framework
 
@@ -231,7 +232,7 @@ compiled for your computer. The launcher is [recomp-ui](https://github.com/Retro
 
 | Path | Contents |
 |---|---|
-| `game.toml`, `Tony_Hawk_s_Pro_Skater_4_English.game.toml`, `seeds/` | Configuration of the two programs and lists of their functions |
+| `game.toml`, `Tony_Hawk_s_Pro_Skater_4_English.game.toml`, `…_American.game.toml`, `seeds/` | Configuration of the three programs and lists of their functions |
 | `mods/` | The options of the Mods page: HD textures, 16:9 |
 | `tools/` | Checks, the scripts that play the game, measures, the maker of the HD textures |
 | `packaging/`, `scripts/` | How the kits are made |
