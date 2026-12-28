@@ -123,6 +123,16 @@ its proportions. Title and loading keep 4:3 with black sides.
 - Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
 - When one loads below 0x800E5000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
 
+## Update and kits (0.2.0, 2026-12-28)
+
+- The 0.1.0 kit installed on a Mac mini M4 and played (career saved, save state in slot 1), then the 0.2.0 zip over the folder: the wizard says it holds
+  0.1.0, "Generate & rebuild" took 60 s, memory cards, save state and `settings.toml` were byte for byte the same, the old state loaded and the skater
+  moved, the career was listed and loaded (`tools/run/player.sh`, modes setup / play / state / reload).
+- The save states are in `saves/openbios/`, named after the entry address of the program: one program does not read another's.
+- Known: building the three programs of a kit side by side can fail once on macOS ("Error copying file ... build-ci/assets/img/"): the asset staging of
+  the three link steps runs at the same time. Running the build again completes it; a player builds one program only and is not concerned. A link job
+  pool of 1 in `CMakeLists.txt` would end it.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4385. The disc is read from `ISO/`, which git ignores.
