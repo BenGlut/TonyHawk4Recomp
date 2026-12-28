@@ -1,6 +1,6 @@
 {
- "version": "0.2.0",
- "where": "Mac mini M4, macOS, OpenGL 4x, both passes; a script played. French and American discs counted with 0.2.0, each with the pack made from that disc (8848 and 9366 pictures). The English scenes are those of 0.1.0 (Mac mini M6, 9484 pictures): the pack tool and its pictures are unchanged",
+ "version": "0.3.0",
+ "where": "Mac mini M4, macOS, OpenGL 4x, both passes; a script played. French and American discs counted with 0.3.0, each with the pack made again from that disc (8848 and 9366 pictures); the seven levels after College on the French disc, 30 s of skating each. The English scenes are those of 0.1.0 (Mac mini M6, 9484 pictures): the pack tool and its pictures are unchanged",
  "counter": "applied_draws",
  "scenes": {
   "start screen, French disc": [
@@ -8,32 +8,32 @@
    608
   ],
   "main menu, French disc": [
-   33300,
-   33300
+   33522,
+   33522
   ],
   "choice of the skater, French disc": [
-   12810,
-   12810
+   13270,
+   13270
   ],
   "choice of the level, French disc": [
    15452,
    15486
   ],
   "loading, French disc": [
-   39066,
-   39070
+   12276,
+   12278
   ],
   "College, French disc": [
    208575,
    208590
   ],
   "College, further, French disc": [
-   338852,
-   338856
+   307685,
+   307689
   ],
   "pause, French disc": [
-   83323,
-   83329
+   83640,
+   83646
   ],
   "start screen, English disc": [
    160,
@@ -68,36 +68,64 @@
    78385
   ],
   "start screen, American disc": [
-   402,
-   496
+   162,
+   254
   ],
   "main menu, American disc": [
-   30200,
-   30200
+   30000,
+   30000
   ],
   "choice of the skater, American disc": [
-   9571,
-   9571
+   9115,
+   9115
   ],
   "choice of the level, American disc": [
-   11456,
-   11498
+   11264,
+   11306
   ],
   "loading, American disc": [
-   31687,
-   31691
+   32831,
+   32835
   ],
   "College, American disc": [
-   166446,
-   166486
+   168655,
+   168693
   ],
   "College, further, American disc": [
-   356995,
-   356999
+   343825,
+   343842
   ],
   "pause, American disc": [
-   88862,
-   88866
+   47801,
+   47805
+  ],
+  "San Francisco, French disc": [
+   879187,
+   879217
+  ],
+  "Alcatraz, French disc": [
+   980491,
+   980546
+  ],
+  "The Sewers, French disc": [
+   599491,
+   599509
+  ],
+  "Shipyard, French disc": [
+   824820,
+   824820
+  ],
+  "Kona Skatepark, French disc": [
+   652129,
+   652193
+  ],
+  "London, French disc": [
+   800972,
+   801006
+  ],
+  "the kitchen, French disc": [
+   523409,
+   523444
   ]
  },
  "files": {

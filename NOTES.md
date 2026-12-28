@@ -131,12 +131,22 @@ its proportions. Title and loading keep 4:3 with black sides.
   tests write it (`thps4.unlock_levels`). The level highlighted on the choice is at 0x800DAC38.
 - `tools/run/route_levels.py <n>` skates 30 s in one level; with GAME_HD it counts the HD share there.
 
+- Count of 2026-12-28 with 0.3.0 (`work/hd030.sh`, packs made again): every one of the seven levels after College at 99.9 to 100 % of the textured draws.
+
 ## Films
 
 - 21 films on each disc: the four of the start (`ACTIV`, `LOGO`, `VVLOGO`, `INTRO`) and 17 skaters' films in `X/`, locked until the career earns them.
 - The French program's film table is at 0x800C54AC, 36 bytes an entry: file name, a second name, width 320 and flags, frame count and height 240, and
   the player's settings. Entries 0 to 3 are the films of the start, 4 to 15 name level films that are not on the disc, 16 to 32 the skaters' films.
 - `tools/run/films.py` copies four locked entries over the four of the start before the game plays them, so the game's own player runs them.
+
+## Update and kits (0.3.0, 2026-12-28)
+
+- 0.2.0 (kit built from its tag) installed on a Mac mini M4, career saved, save state, a setting, then the 0.3.0 kit (0d28e85) over it and Generate &
+  rebuild: memory cards, save state, settings and mods byte for byte the same, the old state and career loaded. A fresh install reached College.
+- 30 minutes in College from that installed kit, Mac mini M6 (other jobs running, load 7 to 29), real sound device at volume 0: 49.75 VBlanks a second
+  (slowest half minute 49.70), 0 sound gaps, 0 dropped, 0 unknown dispatches, 0.15 to 0.2 GB.
+- GitHub had no Mac runner for this kit (twice): the Mac kit was built with `shared/mac_kit.sh`; Windows and Linux came from Setup kit run 52376188530.
 
 ## Update and kits (0.2.0, 2026-12-28)
 

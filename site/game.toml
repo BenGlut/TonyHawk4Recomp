@@ -107,14 +107,18 @@ state = "A split-screen game started by a script with two pads, on macOS"
 
 [[status]]
 area = "HD textures"
-state = "Over 99.5 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script at 4x on the French, English and American discs; not looked at by a person"
+state = "Over 99.5 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script at 4x on the French, English and American discs, and in the seven other levels on the French disc; not looked at by a person"
 
 [[status]]
 area = "Speed"
-state = "As on the console: 25 new pictures a second, 30 on the American disc; 30 minutes in College by script without a stop or a gap in the sound, on a Mac mini (M4), French disc (0.1.0) and American disc (0.2.0)"
+state = "As on the console: 25 new pictures a second, 30 on the American disc; 30 minutes in College by script without a stop or a gap in the sound, on a Mac mini (M4 or M6), French disc (0.3.0) and American disc (0.2.0)"
 
 [[status]]
-area = "The other levels, the skater editor, the park editor, the films"
+area = "The seven other levels and the 21 films"
+state = "Run by test scripts on macOS with the French disc: each level in free skate for 30 seconds (opened by the test), each film through the game's own player; not played by a person"
+
+[[status]]
+area = "The skater editor and the park editor"
 state = "Not checked"
 
 [[status]]
@@ -122,7 +126,7 @@ area = "Controllers and sound, tried by a person"
 state = "Not tested"
 
 [[known_issues]]
-text = "Only the College level was played, by a script."
+text = "Only College was played at length; the other levels were each skated for 30 seconds by a script."
 
 [[known_issues]]
 text = "In 16:9 the lines of on-screen tips do not start at the same place."
