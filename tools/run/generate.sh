@@ -4,4 +4,5 @@ set -eo pipefail
 source "$(dirname "$0")/env.sh"
 "$PY" psxrecomp/psxrecomp_cli.py verify-disc --config $CFG --project-root . --disc "$CUE" 2>&1 | tee logs/verify$DISC.log
 "$PY" psxrecomp/psxrecomp_cli.py generate --config $CFG --project-root . --disc "$CUE" --no-toolchain-download 2>&1 | tee logs/generate$DISC.log
-ls generated | head; echo "GENERATE done"
+out=generated; [ "$DISC" = 1 ] || out=generated-disc$DISC
+ls $out | head; echo "GENERATE done"
