@@ -40,6 +40,12 @@ setup) # the PATH of a player whose Terminal sees the tools README asks for (thi
   [ -x "$K/build-release/overlay_toolchain/python/bin/python3" ] && echo "overlay toolchain: there" || { echo "FAILED: no overlay toolchain (C67)"; exit 1; } ;;
 play) K="$(cd "$K" && pwd)"; game level route_level.py; game save route_end.py "START UP CROSS UP UP CROSS CROSS CROSS CROSS CROSS CROSS"; game load route_load.py
   find "$K" -name '*.mcd' -exec ls -l {} \; ;;
-soak) K="$(cd "$K" && pwd)"; export SDL_AUDIO_DUMMY_TIMESCALE=0.957; uptime; game soak soak.py "${SOAK_MIN:-30}"; uptime; tail -6 "$L/soak.txt" | cut -c1-400 ;;
+soak) K="$(cd "$K" && pwd)"; export SDL_AUDIO_DUMMY_TIMESCALE=0.957
+  if [ "${SOUND:-}" = real ]; then   # the computer's own sound device, the player's volume at 0 for the run (the dummy device drops samples that mean nothing)
+    unset SDL_AUDIO_DRIVER SDL_AUDIODRIVER; F="$K/build-release/settings.toml"; touch "$F"; cp "$F" "$L/settings.before"
+    "$PY" -c 'import re, sys; p = sys.argv[1]; s = open(p).read(); s, n = re.subn(r"(?m)^volume *=.*$", "volume = 0", s); open(p, "w").write(s if n else (s.replace("[audio]", "[audio]\nvolume = 0") if "[audio]" in s else s + "\n[audio]\nvolume = 0\n"))' "$F"
+  fi
+  uptime; game soak soak.py "${SOAK_MIN:-30}"; uptime; grep -v '^ ' "$L/soak.txt" | grep 'minutes,\|sound output\|unknown\|interpreter\|FAILED' | cut -c1-400
+  [ "${SOUND:-}" != real ] || cp "$L/settings.before" "$K/build-release/settings.toml" ;;
 *) sed -n 2,7p "$0"; exit 2 ;;
 esac

@@ -9,7 +9,7 @@ from thps4 import *
 
 OUT = os.path.abspath(sys.argv[1]); FRAMES = f'{OUT}/frames'; os.makedirs(FRAMES, exist_ok=True)
 SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 4; EVERY = int(os.environ.get('EVERY', '1'))   # EVERY=100: a quick look at a seed, not a film
- NEED = 30 * 50; random.seed(SEED)
+NEED = 30 * 50; random.seed(SEED)
 MOVES = [  # one move: (buttons, pictures) after one another
     [('UP', 60)], [('CROSS+UP', 35), ('UP', 25)], [('CROSS', 30), ('SQUARE+LEFT', 8), ('', 30)], [('CROSS', 30), ('CIRCLE+RIGHT', 20), ('', 30)],
     [('CROSS', 30), ('TRIANGLE', 50), ('UP', 10)], [('LEFT', 18), ('UP', 20)], [('RIGHT', 18), ('UP', 20)], [('CROSS+UP', 40), ('SQUARE+UP', 8), ('UP', 30)]]
