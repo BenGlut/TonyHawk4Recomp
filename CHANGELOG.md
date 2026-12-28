@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 - 2026-12-28
+
+- A newer engine (psxrecomp 042dc5e4): the same picture, and drawing the flat shapes with HD Textures costs less.
+- Checked by scripts for the first time: the seven levels after College in free skate, and the 21 films of the disc.
+
 ## 0.2.0 - 2026-12-28
 
 - The American disc (SLUS-01485): a third program in the same kit, 60 pictures of the console a second.

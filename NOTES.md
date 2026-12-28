@@ -123,6 +123,14 @@ its proportions. Title and loading keep 4:3 with black sides.
 - Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
 - When one loads below 0x800E5000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
 
+## Levels (French disc)
+
+- Level table at 0x800BC3AC, 104 bytes a level, +40 = goal points needed: College, San Francisco, Alcatraz, the Sewers, Shipyard, Kona, London, the
+  kitchen (shown as "Secret" on the choice), then 8 = your own park.
+- The level choice (module levelsel) opens a level from the careers on the memory card; a word at 0x800D958C that is not 0 opens them all. Only the
+  tests write it (`thps4.unlock_levels`). The level highlighted on the choice is at 0x800DAC38.
+- `tools/run/route_levels.py <n>` skates 30 s in one level; with GAME_HD it counts the HD share there.
+
 ## Films
 
 - 21 films on each disc: the four of the start (`ACTIV`, `LOGO`, `VVLOGO`, `INTRO`) and 17 skaters' films in `X/`, locked until the career earns them.
