@@ -32,13 +32,100 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "not tested"
-windows = "not tested"
-linux = "not tested"
+macos = "played"
+windows = "built"
+linux = "built"
+
+[hd]
+method = "switch"
+switch = "HD Textures (from your disc)"
+command = "python3 tools/assets/thps4_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SLES-03956-dualpass --ai"
+ai_pass = true
+time = "about 7 minutes on a MacBook Pro (M1)"
+size = "about 510 MB"
+needs = ["OpenGL", "a graphics card with Vulkan or Metal for the second pass"]
+
+[[adds]]
+id = "computer"
+text = "Pro Skater 4 as native code: a program of its own, not an emulator"
+
+[[adds]]
+id = "disc"
+text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
+
+[[adds]]
+id = "hd"
+text = "HD textures 4 times larger, made on your computer from your own disc (off by default)"
+
+[[adds]]
+id = "widescreen"
+text = "A 16:9 picture with more of the level on both sides (off by default)"
+
+[[controls]]
+pad = "D-pad"
+action = "Steer, balance, choose the trick with a button; choose in the menus"
+
+[[controls]]
+pad = "Cross"
+action = "Hold to crouch and gain speed, let go to jump; confirm in the menus"
+
+[[controls]]
+pad = "Square"
+action = "Flip tricks, in the air"
+
+[[controls]]
+pad = "Circle"
+action = "Grabs, in the air"
+
+[[controls]]
+pad = "Triangle"
+action = "Grind on an edge or a rail; back in the menus"
+
+[[controls]]
+pad = "L1 / R1"
+action = "Spin left, spin right"
+
+[[controls]]
+pad = "L2 / R2"
+action = "Nollie, switch; R2 while landing on a ramp: revert"
+
+[[controls]]
+pad = "Start"
+action = "Pause"
 
 [[status]]
-area = "The whole game"
-state = "Not tested yet"
+area = "Menus, new career, College level, end of a run"
+state = "Run by test scripts on macOS with the French disc, not played by a person; with the English disc, the menus and the College level"
+
+[[status]]
+area = "Saving and loading on the memory card"
+state = "Run by test scripts on macOS with the French disc"
+
+[[status]]
+area = "Two players"
+state = "A split-screen game started by a script with two pads, on macOS"
+
+[[status]]
+area = "HD textures"
+state = "Over 99.7 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script on a MacBook Pro (M1) at 4x; not looked at by a person"
+
+[[status]]
+area = "Speed"
+state = "As on the console: 25 new pictures a second, measured for two minutes in College on a MacBook Pro (M1)"
+
+[[status]]
+area = "The other levels, the skater editor, the park editor, the films"
+state = "Not checked"
+
+[[status]]
+area = "Controllers and sound, tried by a person"
+state = "Not tested"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "Only the College level was played, by a script."
+
+[[known_issues]]
+text = "In 16:9 the texts and the score shown during play are a third wider than in 4:3."
+
+[[known_issues]]
+text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with macOS is not enough."

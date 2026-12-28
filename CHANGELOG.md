@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.1.0 - not released
+
+- Tony Hawk's Pro Skater 4 as native code, from the French disc (SLES-03956) or the English one (SLES-03954): one kit, one program for each disc.
+- HD textures made on the player's computer from the disc, and a 16:9 picture: two options of the Mods page, off by default.
+
 ## 0.0.1 - not released
 
-- Project folder and settings. Nothing was built or played.
+- Project folder and settings; trial kits for the three systems.

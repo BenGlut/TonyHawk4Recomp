@@ -1,0 +1,26 @@
+format_version = 11
+id = "thps4.widescreen"
+version = "1.0.0"
+name = "Widescreen 16:9"
+author = "TonyHawk4Recomp"
+description = "Shows more of the levels on the sides of a 16:9 screen."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-03956"
+
+[[target]]
+game_id = "SLES-03954"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen 16:9"
+description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. The texts and the score shown during play are a third wider than in 4:3; full-screen menus keep black sides. Seen in the College level only."
+group = "Visual"
+default_enabled = false
+
+[[plugin]]
+feature = "widescreen"
+id = "thps4.widescreen"
+netplay = "host_only"

@@ -26,7 +26,20 @@ fi
 restore() { [ -n "$MUTED" ] || return 0; if [ -f logs/settings.before ]; then mv logs/settings.before "$S"; else rm -f "$S"; fi; }
 # A compiler the game started for itself keeps the debug port open after the game has stopped: the next run waits for the port here.
 free_port() { for _ in $(seq 240); do listening || return 0; sleep 0.5; done; echo "port 4385 is still in use after the game stopped"; }
-G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; free_port; }; restore' EXIT
+# GAME_HD=<pack folder>: with the option "HD Textures (from your disc)" on, as the launcher sets it, and this pack. The option file is put back at the end.
+MODS="$DIR/mods"; PACK="$MODS/texture-packs/SLES-03956-dualpass"
+hd_off() { [ -n "${GAME_HD:-}${WIDE:-}" ] || return 0; [ -z "${GAME_HD:-}" ] || rm -f "$PACK"; mv -f "$MODS/state.toml.before" "$MODS/state.toml"; }
+if [ -n "${GAME_HD:-}" ]; then
+  HD="$(cd "$GAME_HD" 2>/dev/null && pwd)"; [ -n "$HD" ] && [ ! -e "$PACK" ] || { echo "no pack in $GAME_HD, or one is there already: $PACK"; GAME_HD=""; restore; exit 1; }
+  mkdir -p "$MODS/texture-packs"; [ -f "$MODS/state.toml" ] || echo 'format_version = 2' > "$MODS/state.toml"; cp "$MODS/state.toml" "$MODS/state.toml.before"; ln -s "$HD" "$PACK"
+  printf '\n[[package]]\nid = "thps4.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "thps4.hd-textures"\nid = "hd-textures"\nenabled = true\n' >> "$MODS/state.toml"
+fi
+# WIDE=1: with the option "Widescreen 16:9" on.
+if [ -n "${WIDE:-}" ]; then
+  [ -n "${GAME_HD:-}" ] || { [ -f "$MODS/state.toml" ] || { mkdir -p "$MODS"; echo 'format_version = 2' > "$MODS/state.toml"; }; cp "$MODS/state.toml" "$MODS/state.toml.before"; }
+  printf '\n[[package]]\nid = "thps4.widescreen"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "thps4.widescreen"\nid = "widescreen"\nenabled = true\n' >> "$MODS/state.toml"
+fi
+G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; free_port; }; restore; hd_off' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
   ( cd "$DIR" && exec ./$EXE --no-launcher "$1" --game $CFG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4385 ) > logs/game.log 2>&1 &

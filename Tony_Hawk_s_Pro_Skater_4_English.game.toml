@@ -48,6 +48,14 @@ overlay_cache = true
 renderer = "opengl"
 aspect_ratio = "4:3"
 
+# 16:9, only when the player turns the mod "Widescreen 16:9" on: the 3D is made narrower before the game sorts its shapes, so its own screen tests keep
+# what lies on the sides, and the wide picture is filled with it.
+[widescreen]
+gte_game_mode = true
+native_wide = false
+auto_ui_squash = true             # flat texts and the score keep their shape, each where it is
+auto_ui_anchor = "in_place"
+
 [controller]
 default_mode = "digital"
 

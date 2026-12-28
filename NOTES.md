@@ -27,6 +27,30 @@
   in play its first words change all the time. VBlank counter: 0x800D9ACC / 0x800D9070, waited on by
   0x8005273C / 0x800526FC. Routes: `tools/run/route_level.py`.
 
+- Frame step, English: 145 of 149 pictures at 2 VBlanks, two at 3, two at 1. Two minutes in College, MacBook Pro M1: 49.74 VBlanks a second, no gap in
+  the sound, 78 MB.
+- Between two pictures the game calls `VSync` about 1,460 times a second in a busy wait, and WaitVBlanks 24.9 times.
+- Pause menu: continue, goals, list of gaps, volume, end the run. After the run: again, level choice, shop, replay, save the career, quit.
+- Save: `route_end.py` types a name and saves; one item BESLES-03956N[DAG01, 1 block. `route_load.py` finds and loads it after a restart.
+- Two players: greyed with one pad, free with two. Trick Attack, Graffiti, Horse, Tag, Free Skate; split screen. The pad library asks for a multitap in
+  every poll (01 42 01), but no mode takes more than two players.
+
+## Textures (compared with the uploads of the running game)
+
+- Where they are and how they are stored: `tools/assets/thps4_textures.py`. All but 15 of 2,916 textures of models and bitmaps are the same on both discs.
+- What the game changes on the way to the video memory: colour 0x7C1F becomes 0, the others get bit 15; when the hole of a model's texture is not entry 0,
+  the two entries change places, in the palette and in the picture; a bitmap goes by whole rows of 4 bytes, the end filled with the hole's entry; a picture
+  wider than 256 goes in pieces of 254 dots; the level choice puts its background in tiles of 64 x 64.
+- Not found on the disc: one small letter a screen (4 x 9 words or less). `tools/run/hd_count.py` lists what a pack lacks, scene by scene.
+
+- Count of 2026-12-28 (first full pack, 8,848 pictures, 510 MB, 429 s on the M1), 4x: main menu, choice of skater, loading, College and pause 99.9 to 100 %
+  of the textured draws with HD, choice of level 99.8 %, start screen 75 % (a small letter).
+
+## 16:9 (seen 2026-12-28, College, 4x)
+
+`mods/plugins/thps4_widescreen.c` and `[widescreen]` in both game.toml: the street is filled to both sides, no hole seen in three pictures, the skater keeps
+its proportions. The texts of the play screen are stretched by a third. Title and loading keep 4:3 with black sides.
+
 ## Code
 
 - `CD.HED` / `CD.WAD` hold 1,737 files (hash, offset, size). No other file of the disc holds code (`tools/study/scan_code.py`).

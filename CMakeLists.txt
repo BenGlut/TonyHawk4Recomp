@@ -52,6 +52,8 @@ function(thps4_program target exe title config out boot recipe setup)
         GEN_FULL_GLOB "${out}/${boot}_full_*.c"
         CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${setup}"
     )
+    target_sources(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/thps4_hd_textures.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/thps4_widescreen.c")
     foreach(_cfg ${config} game_options.toml)
         add_custom_command(TARGET ${target} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -60,6 +62,10 @@ function(thps4_program target exe title config out boot recipe setup)
     endforeach()
 endfunction()
 
+# HD Textures (thps4.hd-textures): made from the player's disc by tools/assets/thps4_hdpack.py, run with the Python that builds the game.
+find_package(Python3 COMPONENTS Interpreter)
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/thps4_hd_textures.cpp" PROPERTIES
+    COMPILE_DEFINITIONS "THPS4_PYTHON=\"${Python3_EXECUTABLE}\";THPS4_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
 thps4_program(psx-runtime Tony_Hawk_s_Pro_Skater_4_French "Tony Hawk's Pro Skater 4 - French"
     game.toml generated SLES_039.56 aot/overlays.json codegen_setup.c)
 thps4_program(psx-runtime-english Tony_Hawk_s_Pro_Skater_4_English "Tony Hawk's Pro Skater 4 - English"
