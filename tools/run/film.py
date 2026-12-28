@@ -2,12 +2,14 @@
 """film.py <folder> [seed]: film 30 seconds of skating in the first level (model: Spyro's film.py): every guest picture (frames/f0000.png and up),
 the game's sound (sound.wav), inputs.txt, take.txt. The same moves are played from the same save state twice: picture by picture, then at a stretch
 for the sound; the two must end alike. Another seed is another run.
-Start: IR=4x PSX_X_DEBUG_PAUSE=1 [GAME_HD=<pack>] tools/run/run.sh build-release tools/run/film.py <folder>"""
+Start: IR=4x PSX_X_DEBUG_PAUSE=1 [GAME_HD=<pack>] tools/run/run.sh build-measure tools/run/film.py <folder> [seed]
+(build-measure: a player build records no sound)"""
 import random, sys
 from thps4 import *
 
 OUT = os.path.abspath(sys.argv[1]); FRAMES = f'{OUT}/frames'; os.makedirs(FRAMES, exist_ok=True)
-SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 4; NEED = 30 * 50; random.seed(SEED)
+SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 4; EVERY = int(os.environ.get('EVERY', '1'))   # EVERY=100: a quick look at a seed, not a film
+ NEED = 30 * 50; random.seed(SEED)
 MOVES = [  # one move: (buttons, pictures) after one another
     [('UP', 60)], [('CROSS+UP', 35), ('UP', 25)], [('CROSS', 30), ('SQUARE+LEFT', 8), ('', 30)], [('CROSS', 30), ('CIRCLE+RIGHT', 20), ('', 30)],
     [('CROSS', 30), ('TRIANGLE', 50), ('UP', 10)], [('LEFT', 18), ('UP', 20)], [('RIGHT', 18), ('UP', 20)], [('CROSS+UP', 40), ('SQUARE+UP', 8), ('UP', 30)]]
@@ -34,7 +36,7 @@ def play(pictures):
         if pictures:
             for _ in range(n):
                 step(1)
-                if not call('screenshot_hires', path=f'{FRAMES}/f{at:04d}.png').get('ok'): fail('no picture')
+                if at % EVERY == 0 and not call('screenshot_hires', path=f'{FRAMES}/f{at:04d}.png').get('ok'): fail('no picture')
                 at += 1
         else: step(n)
     b = tap(); p = u32(SKATER); end = ram(p, 0x40).hex(), tuple(names()); put(1); return end, a, b

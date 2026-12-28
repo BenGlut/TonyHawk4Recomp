@@ -1,0 +1,86 @@
+{
+ "version": "0.1.0",
+ "where": "Mac mini M6, macOS, OpenGL 4x, both passes; a script played. Program built from the source of the kit (commit c9cc5e9); each disc with the pack made from that disc (French 8848 pictures, English 9484)",
+ "counter": "applied_draws",
+ "scenes": {
+  "start screen, French disc": [
+   509,
+   608
+  ],
+  "main menu, French disc": [
+   33522,
+   33522
+  ],
+  "choice of the skater, French disc": [
+   11792,
+   11792
+  ],
+  "choice of the level, French disc": [
+   15230,
+   15264
+  ],
+  "loading, French disc": [
+   31780,
+   31784
+  ],
+  "College, French disc": [
+   208071,
+   208086
+  ],
+  "College, further, French disc": [
+   354819,
+   354829
+  ],
+  "pause, French disc": [
+   63602,
+   63612
+  ],
+  "start screen, English disc": [
+   160,
+   254
+  ],
+  "main menu, English disc": [
+   30000,
+   30000
+  ],
+  "choice of the skater, English disc": [
+   11893,
+   11893
+  ],
+  "choice of the level, English disc": [
+   12416,
+   12458
+  ],
+  "loading, English disc": [
+   40084,
+   40088
+  ],
+  "College, English disc": [
+   204301,
+   204309
+  ],
+  "College, further, English disc": [
+   299790,
+   299804
+  ],
+  "pause, English disc": [
+   78379,
+   78385
+  ]
+ },
+ "files": {
+  "looked_at": 28,
+  "with_pictures": 2,
+  "read_by_the_tool": 1
+ },
+ "left_out": [
+  "films (the .STR files): videos, not textures",
+  "start screen: one small letter that the game writes while it runs is not in the pack and stays as on the disc"
+ ],
+ "passes": {
+  "both": 4201,
+  "first_only": 4647,
+  "original": 1,
+  "why": "French pack. 232 drawings under 64 texels (letters) have too few dots for the AI; 4415 index pictures, used when the game gives colours that are not on the disc, are drawn by pass 1 alone because the AI works on colours. English pack: 4523 both, 4961 first pass only"
+ }
+}
