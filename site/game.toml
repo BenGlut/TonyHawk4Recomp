@@ -119,7 +119,7 @@ state = "Run by test scripts on macOS with the French disc: each level in free s
 
 [[status]]
 area = "The skater editor and the park editor"
-state = "Not checked"
+state = "Run by test scripts on macOS with the French disc: a skater and a park made, saved to the memory card and loaded after a restart, the park skated; not used by a person"
 
 [[status]]
 area = "Controllers and sound, tried by a person"

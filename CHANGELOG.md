@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 - 2026-12-29
+
+- Checked by scripts for the first time: the skater editor and the park editor, each with its saving and loading. No change to the game or the
+  engine.
+
 ## 0.3.0 - 2026-12-28
 
 - A newer engine (psxrecomp 042dc5e4): the same picture, and drawing the flat shapes with HD Textures costs less.
