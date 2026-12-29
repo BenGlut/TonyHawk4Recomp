@@ -1,6 +1,6 @@
 {
- "version": "0.4.0",
- "where": "same pictures as 0.3.0 (the pack tool and the engine are unchanged), whose counts are below (Mac mini M4, macOS, OpenGL 4x, both passes; a script played; French and American discs, the seven levels after College on the French disc; the English scenes are those of 0.1.0). The two editors and the test run of a park were counted with 0.4.0 on the French disc",
+ "version": "0.3.0",
+ "where": "Mac mini M4, macOS, OpenGL 4x, both passes; a script played. French and American discs counted with 0.3.0, each with the pack made again from that disc (8848 and 9366 pictures); the seven levels after College on the French disc, 30 s of skating each. The English scenes are those of 0.1.0 (Mac mini M6, 9484 pictures): the pack tool and its pictures are unchanged",
  "counter": "applied_draws",
  "scenes": {
   "start screen, French disc": [
@@ -126,18 +126,6 @@
   "the kitchen, French disc": [
    523409,
    523444
-  ],
-  "skater editor, French disc": [
-   1565780,
-   1566100
-  ],
-  "park editor, French disc": [
-   854853,
-   855189
-  ],
-  "test run of a park, French disc": [
-   965457,
-   965782
   ]
  },
  "files": {
@@ -147,7 +135,7 @@
  },
  "left_out": [
   "films (the .STR files): videos, not textures",
-  "the first frames of a new screen or place: some draws are still the original pictures (150 on the start screen), then they are HD"
+  "start screen: one small letter that the game writes while it runs is not in the pack and stays as on the disc"
  ],
  "passes": {
   "both": 4201,
