@@ -91,7 +91,8 @@
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | One per disc: French on the French disc, English on the European and American ones. None offers a choice |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
-This is an **early version**. Only scripts have played it, on macOS (Apple Silicon); no person has played it yet, and a real controller
+This is an **early version**. Only scripts have played it, on macOS (Apple Silicon), and the start of the College level (French disc) on
+a Windows 11 PC (Core i5-6500, Intel HD Graphics 530; speed and sound were not measured there); no person has played it yet, and a real controller
 is not tested. Only College was played at length; the other levels were each skated for 30 seconds, opened by the test (in the game your
 career opens them). Tell us how far you get: [open an issue](https://github.com/BenGlut/TonyHawk4Recomp/issues) with your system and the place in the game.
 
@@ -103,7 +104,7 @@ career opens them). Tell us how far you get: [open an issue](https://github.com/
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| **Played by a script** | Built and checked automatically, not yet played | Installed and started by a script, not yet played |
+| **Played by a script** | Built from the kit on a Windows 11 PC; the start of the first level played | Installed and started by a script, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/TonyHawk4Recomp/releases/latest)**. Unzip yours into a
 folder of its own, for example `Documents/TonyHawk4`.
