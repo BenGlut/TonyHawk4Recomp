@@ -74,7 +74,7 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
   wider than 256 goes in pieces of 254 dots; the level choice puts its background in tiles of 64 x 64.
 - Not found on the disc: the space of the menu font (16 x 8, made by the game, CRC 00c9f090; no draw takes it) and, on the start screen, its palette.
   `tools/run/hd_count.py` lists what a pack lacks, scene by scene.
-- The "start screen 63 to 84 %" of the counts below is not a missing picture (2026-12-29, sampled every 5 frames): the 150 draws without HD all come in
+- The "start screen 46 to 84 %" of the counts below and of `docs/hd-coverage.json` is not a missing picture (2026-12-29, sampled every 5 frames): the 150 draws without HD all come in
   the first 5 frames of the main menu; from then to the next screen 90,946 of 90,960 draws take HD. Later batches come the same way, when a new screen
   or place appears.
 
@@ -112,6 +112,7 @@ its proportions. Title and loading keep 4:3 with black sides.
 - Left: the lines of on-screen tips are centred one by one.
 - 2026-12-29 (`work/wide040.sh`, 30 s of `route_levels.py` in each level after College, French disc): the sides are filled everywhere, no unknown
   dispatch. One picture in the Sewers has two flat black shapes at the left edge; four views compared from one save state did not show them.
+  One picture of the Shipyard from the same run (`remote/wide040/4-020-skate-4.png`) has one at the left edge too.
 
 ## Code
 
@@ -177,6 +178,11 @@ grain over streets and walls. A player's own choice in `settings.toml` wins.
 - The French program's film table is at 0x800C54AC, 36 bytes an entry: file name, a second name, width 320 and flags, frame count and height 240, and
   the player's settings. Entries 0 to 3 are the films of the start, 4 to 15 name level films that are not on the disc, 16 to 32 the skaters' films.
 - `tools/run/films.py` copies four locked entries over the four of the start before the game plays them, so the game's own player runs them.
+
+## Windows (2026-12-29)
+
+- Built from the public 0.3.0 kit on a real Windows 11 PC (Core i5-6500, Intel HD Graphics 530) with `shared/win_build.sh` (generate 100 s, build 374 s,
+  French disc), then the start of College played by `shared/win_play.sh`. Speed and sound not measured.
 
 ## Update and kits (0.3.0, 2026-12-28)
 

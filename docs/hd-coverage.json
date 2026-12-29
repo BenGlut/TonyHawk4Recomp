@@ -135,7 +135,7 @@
  },
  "left_out": [
   "films (the .STR files): videos, not textures",
-  "start screen: one small letter that the game writes while it runs is not in the pack and stays as on the disc"
+  "start screen: the draws not in HD all come in the first 5 frames of the main menu, while its pictures arrive (sampled every 5 frames, 2026-12-29)"
  ],
  "passes": {
   "both": 4201,

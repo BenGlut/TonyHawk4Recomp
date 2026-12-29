@@ -4,8 +4,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.4.0 - 2026-12-29
 
-- Dithering is now drawn at your screen's own dot: the grain the game laid over streets, walls and skies can hardly be seen, and no colour steps appear.
-  The launcher still offers the console's pattern or none.
+- The dot grain over streets and walls is now drawn at the picture's own resolution and can hardly be seen at 4x; no colour steps were seen in the
+  three levels compared (College, the Sewers, London). The launcher still offers the console's pattern or none, and a dithering you chose stays.
 - A newer engine (psxrecomp beb81987). The HD textures made by 0.3.0 are kept: nothing to wait for.
 
 ## 0.3.0 - 2026-12-28

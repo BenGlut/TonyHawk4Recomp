@@ -180,15 +180,15 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 57: - Pointer to the skater: 0x800D9718 / 0x800D8CBC, 0 in the menus, set at the end of the loading, before "press X to play";
   - 58: in play its first words change all the time. VBlank counter: 0x800D9ACC / 0x800D9070, waited on by
   - 59: 0x8005273C / 0x800526FC. Routes: `tools/run/route_level.py`.
-  - 120: loader is 0x80024D80, the relocation 0x80025088, with the same word kinds as the engine's "counted" ones. They are the menus (mainmenu, playsel,
-  - 122: seen in the running game: list of the live modules from 0x800D6254, printed by `modules.py <ram dump>`.
-  - 126: - `VSync` is 0x800A87D4; the calls at 0x8008008C to 0x800802FC belong to the film player. Frame step in the first level, standing or pushing: 2 VBlanks a picture, 149 of 149 (French).
-  - 130: - When one loads below 0x800E5000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
-  - 134: - Level table at 0x800BC3AC, 104 bytes a level, +40 = goal points needed: College, San Francisco, Alcatraz, the Sewers, Shipyard, Kona, London, the
-  - 136: - The level choice (module levelsel) opens a level from the careers on the memory card; a word at 0x800D958C that is not 0 opens them all. Only the
-  - 137: tests write it (`thps4.unlock_levels`). The level highlighted on the choice is at 0x800DAC38.
-  - 168: - The skater is found by the pointer at 0x800D9718, his place at +4 (three words, /4096); a write there moves him.
-  - 177: - The French program's film table is at 0x800C54AC, 36 bytes an entry: file name, a second name, width 320 and flags, frame count and height 240, and
+  - 121: loader is 0x80024D80, the relocation 0x80025088, with the same word kinds as the engine's "counted" ones. They are the menus (mainmenu, playsel,
+  - 123: seen in the running game: list of the live modules from 0x800D6254, printed by `modules.py <ram dump>`.
+  - 127: - `VSync` is 0x800A87D4; the calls at 0x8008008C to 0x800802FC belong to the film player. Frame step in the first level, standing or pushing: 2 VBlanks a picture, 149 of 149 (French).
+  - 131: - When one loads below 0x800E5000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
+  - 135: - Level table at 0x800BC3AC, 104 bytes a level, +40 = goal points needed: College, San Francisco, Alcatraz, the Sewers, Shipyard, Kona, London, the
+  - 137: - The level choice (module levelsel) opens a level from the careers on the memory card; a word at 0x800D958C that is not 0 opens them all. Only the
+  - 138: tests write it (`thps4.unlock_levels`). The level highlighted on the choice is at 0x800DAC38.
+  - 169: - The skater is found by the pointer at 0x800D9718, his place at +4 (three words, /4096); a write there moves him.
+  - 178: - The French program's film table is at 0x800C54AC, 36 bytes an entry: file name, a second name, width 320 and flags, frame count and height 240, and
 - `tools/study/modules.py`
   - 3: Read in SLES_039.56: 0x80024D80 loads a module on the heap, 0x80025088 relocates it (words offset|tag: 0 word, 1 HI16 + addend word, 2 LO16,
   - 4: 3 jump, end 0xFFFFFFFF: the engine's "counted" kinds); live modules are a list from 0x800D6254 (+0 exit, +4 base, +8 id, +0x2C next).

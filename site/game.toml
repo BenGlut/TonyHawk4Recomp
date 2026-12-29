@@ -115,7 +115,11 @@ state = "Over 99.5 % of the textured shapes use the new textures in the main men
 
 [[status]]
 area = "16:9"
-state = "Looked at in all eight levels, by script on macOS with the French disc; in one view of the Sewers two black shapes stood at the left edge"
+state = "Looked at in all eight levels, by script on macOS with the French disc, before 0.4.0; black shapes stood at the left edge in one view of the Sewers and in one of the Shipyard"
+
+[[status]]
+area = "Dithering"
+state = "Fine since 0.4.0: the console's dot grain is drawn at the picture's own resolution and can hardly be seen at 4x. Compared by script in College, the Sewers and London, on a Mac mini (M4) with the French disc. The Dithering setting brings the console's pattern back or turns it off"
 
 [[status]]
 area = "Speed"

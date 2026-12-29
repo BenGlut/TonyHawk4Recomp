@@ -25,7 +25,7 @@
   <img src="docs/readme/hero.webp" alt="A skater jumps, grinds and flips the board in the College level" width="760">
 </p>
 
-<p align="center"><sub>Recorded from this port, at 4x with the HD textures on.</sub></p>
+<p align="center"><sub>Recorded from this port before 0.4.0 (with the older dot grain), at 4x with the HD textures on.</sub></p>
 
 <div align="center">
 
@@ -76,23 +76,24 @@
 | <img src="docs/screenshots/title.jpg" alt="The title screen"> | <img src="docs/screenshots/menu.jpg" alt="The main menu of the French disc"> | <img src="docs/screenshots/levels.jpg" alt="The choice of the level"> |
 | <img src="docs/screenshots/college.jpg" alt="The street of the College level"> | <img src="docs/screenshots/two.jpg" alt="Two players on a screen split in two"> | <img src="docs/screenshots/save.jpg" alt="The end of a run, with the line that saves the career"> |
 
-<p align="center"><sub>Pictures from this port, at four times the original resolution (4x), a new player's setting. The HD textures are on; they are off until you turn them on.</sub></p>
+<p align="center"><sub>Pictures from this port taken before 0.4.0 (with the older dot grain), at four times the original resolution (4x), a new player's setting. The HD textures are on; they are off until you turn them on.</sub></p>
 
 ## What works
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | By scripts, on macOS: a new career, the College level, the end of a run, a two-player game on a split screen, the seven other levels in free skate for 30 seconds each, the 21 films, both editors with their saving and loading, a score objective finished in College and in San Francisco and saved, the score written by the test (French disc); the menus and the College level (English and American discs) |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | Full speed in College: 49.75 of the console's 50 steps a second on a Mac mini M4, 30 minutes without a stop and without a gap in the sound (French disc). The American disc: 60.00 of the console's 60 steps a second, 30 minutes on the same Mac, without a gap. The game itself draws 25 new pictures a second (30 on the American disc), as on the console |
-| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | The game takes about 0.2 GB while you play (Mac mini M4, 30 minutes), about 0.9 GB with the HD textures (Mac mini M4, 5 minutes) |
-| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **HD textures** | Made on your computer from your disc, 4 times larger, in about 7 minutes on a MacBook Pro M1 (510 MB; American disc: about 3 minutes on a Mac mini M4, 580 MB). Over 99.5 % of the textured shapes use them in the menus tried and in College, and in the seven other levels (French disc). Off by default |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **16:9** | More of the level on both sides, looked at by script in all eight levels (one view of the Sewers showed two black shapes at the left edge); texts and the score panels keep their shape. Off by default |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | By scripts, on macOS: a new career, the College level, the end of a run, a two-player game on a split screen, the seven other levels in free skate for 30 seconds each, the 21 films, both editors with their saving and loading, a score objective finished in College and in San Francisco and saved; the test wrote the score, placed the skater on the icon and opened San Francisco (French disc); the menus and the College level (English and American discs) |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | Full speed in College: 49.75 of the console's 50 steps a second on a Mac mini M4, 30 minutes without a stop and without a gap in the sound (French disc, 0.1.0). The American disc: 60.00 of the console's 60 steps a second, 30 minutes on the same Mac, without a gap (0.2.0). The game itself draws 25 new pictures a second (30 on the American disc), as on the console |
+| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | The game takes about 0.2 GB while you play (Mac mini M4, 30 minutes, 0.1.0), about 0.9 GB with the HD textures (Mac mini M4, 5 minutes, 0.1.0) |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **HD textures** | Made on your computer from your disc, 4 times larger, in about 7 minutes on a MacBook Pro M1 (510 MB; American disc: about 3 minutes on a Mac mini M4, 580 MB). Over 99.5 % of the textured shapes use them in the main menu, the choices of skater and level and in College, and in the seven other levels (French disc). Off by default |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Dithering** | Fine since 0.4.0: the console's dot grain is drawn at the picture's own resolution and can hardly be seen at 4x (compared by script in College, the Sewers and London, French disc). The Dithering setting brings the console's pattern back or turns it off |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **16:9** | More of the level on both sides, looked at by script in all eight levels before 0.4.0 (black shapes stood at the left edge in one view of the Sewers and in one of the Shipyard); texts and the score panels keep their shape. Off by default |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A career saved at the end of a run, then found and loaded after restarting, with the program built from the kit (French disc) |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | One per disc: French on the French disc, English on the European and American ones. None offers a choice |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. Only scripts have played it, on macOS (Apple Silicon), and the start of the College level (French disc) on
-a Windows 11 PC (Core i5-6500, Intel HD Graphics 530; speed and sound were not measured there); no person has played it yet, and a real controller
+a Windows 11 PC (0.3.0; Core i5-6500, Intel HD Graphics 530; speed and sound were not measured there); no person has played it yet, and a real controller
 is not tested. Only College was played at length; the other levels were each skated for 30 seconds, opened by the test (in the game your
 career opens them). Tell us how far you get: [open an issue](https://github.com/BenGlut/TonyHawk4Recomp/issues) with your system and the place in the game.
 
@@ -104,7 +105,7 @@ career opens them). Tell us how far you get: [open an issue](https://github.com/
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| **Played by a script** | Built from the kit on a Windows 11 PC; the start of the first level played | Installed and started by a script, not yet played |
+| **Played by a script** | Built from the 0.3.0 kit on a Windows 11 PC; the start of the first level played | Installed and started by a script, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/TonyHawk4Recomp/releases/latest)**. Unzip yours into a
 folder of its own, for example `Documents/TonyHawk4`.
