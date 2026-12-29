@@ -99,7 +99,7 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
   (load 33, the kit of 8740c13, same game code) had one gap after 25 minutes.
 - With the HD textures at 4x, Mac mini M4, 5 minutes in College: no gap, 49.75 VBlanks a second, about 0.9 GB (0.2 GB without).
 
-## 16:9 (seen 2026-12-28, College, 4x)
+## 16:9 (seen 2026-12-28, College, 4x; the seven other levels 2026-12-29)
 
 `mods/plugins/thps4_widescreen.c` and `[widescreen]` in both game.toml: the street is filled to both sides, no hole seen in three pictures, the skater keeps
 its proportions. Title and loading keep 4:3 with black sides.
@@ -110,6 +110,8 @@ its proportions. Title and loading keep 4:3 with black sides.
   to the screen's edge with `psx_mod_anchor_hud_primitive`, so the engine's own squash lands them against the narrowed panel. No function hook, so nothing
   is generated again. Seen on the American and French discs, 2026-12-28.
 - Left: the lines of on-screen tips are centred one by one.
+- 2026-12-29 (`work/wide040.sh`, 30 s of `route_levels.py` in each level after College, French disc): the sides are filled everywhere, no unknown
+  dispatch. One picture in the Sewers has two flat black shapes at the left edge; four views compared from one save state did not show them.
 
 ## Code
 
@@ -145,6 +147,24 @@ its proportions. Title and loading keep 4:3 with black sides.
   loaded after a restart, then skated in its test run.
 - With HD Textures, 100.0 % of the textured draws in both editors and in the test run. No unknown dispatch.
 - The list of files to save calls its new entry "--AUCUNE CARTE--" while 15 blocks are free: the save works. Not compared with a console.
+
+## Index pictures and pass 2 (tried 2026-12-29, ten drawings, `work/index040.py`)
+
+They can have it: run the AI on the disc's own colours and bring each dot back to the palette entries of the texels around (`back()` in
+`dualpass.py`, what `follow` does today for the cut bitmaps). Shown under another palette, the distance to a real pass 2 went from 3.9 (pass 1) to 2.4
+on the average. The AI on the index numbers as grey does not work (19.7, noise on 256 colours): the order of a palette says nothing about its colours.
+In the tool it asks that the index picture alone is made from the brought-back copy, and the colour pictures stay the AI's own. Not done.
+
+## Career objectives (French disc, 2026-12-29, by `tools/run/career.py college|second|check`)
+
+- "Score débutant" finished in College, then in San Francisco, the card saved after each; loaded in a new start, the level choice shows "1 objectif sur
+  28" for both levels and 2 objective points, and San Francisco's list names it (one "VERROUILLÉ" line fewer than before it was done).
+- Test writes: the score (skater + 0x168), the level-open flag (San Francisco asks for 10 points, College gave 1) and the skater's place on the icon.
+- The skater is found by the pointer at 0x800D9718, his place at +4 (three words, /4096); a write there moves him.
+- Objective icons are objects in memory: a model number at +0 (College 0x17b, San Francisco 0x86), 0x1001 at +8, the position at +16. San Francisco
+  has 20 with that number, pickups among them. The prompt "APPUIE SUR ○" comes as he passes through the icon, up to 2 s after he is placed, and does
+  not stay: press CIRCLE several times.
+- A trick that does not land counts nothing, so the script tries four after it wrote the score.
 
 ## Films
 

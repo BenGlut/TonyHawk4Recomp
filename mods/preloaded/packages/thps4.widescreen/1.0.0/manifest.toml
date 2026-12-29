@@ -19,7 +19,7 @@ game_id = "SLUS-01485"
 [[feature]]
 id = "widescreen"
 name = "Widescreen 16:9"
-description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. Texts and score keep their shape; the slanted tip of the score panel stands a little apart and on-screen tips are not aligned. Full-screen menus keep black sides. Seen in the College level only."
+description = "Off by default. Shows a 16:9 picture with more of the scene on both sides. Texts and score keep their shape; on-screen tips are not aligned. Full-screen menus keep black sides. Looked at by script in all eight levels; one view of the Sewers showed two black shapes at the left edge."
 group = "Visual"
 default_enabled = false
 

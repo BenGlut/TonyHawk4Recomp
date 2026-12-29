@@ -98,6 +98,10 @@ area = "Menus, new career, College level, end of a run"
 state = "Run by test scripts on macOS with the French disc, not played by a person; with the English and American discs, the menus and the College level"
 
 [[status]]
+area = "Career objectives"
+state = "By script on macOS with the French disc: one score objective finished in College and one in San Francisco, saved and loaded in a new start. The test wrote the score, put the skater on the icon and opened San Francisco: nobody has earned an objective by playing"
+
+[[status]]
 area = "Saving and loading on the memory card"
 state = "Run by test scripts on macOS with the French disc"
 
@@ -108,6 +112,10 @@ state = "A split-screen game started by a script with two pads, on macOS"
 [[status]]
 area = "HD textures"
 state = "Over 99.5 % of the textured shapes use the new textures in the main menu, the choice of skater and level, the loading and the College level, counted by script at 4x on the French, English and American discs, and in the seven other levels on the French disc; not looked at by a person"
+
+[[status]]
+area = "16:9"
+state = "Looked at in all eight levels, by script on macOS with the French disc; in one view of the Sewers two black shapes stood at the left edge"
 
 [[status]]
 area = "Speed"
