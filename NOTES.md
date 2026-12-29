@@ -72,7 +72,11 @@ The kit's packaging and its checks, git's ignore list, the HD tool and `tools/ru
 - What the game changes on the way to the video memory: colour 0x7C1F becomes 0, the others get bit 15; when the hole of a model's texture is not entry 0,
   the two entries change places, in the palette and in the picture; a bitmap goes by whole rows of 4 bytes, the end filled with the hole's entry; a picture
   wider than 256 goes in pieces of 254 dots; the level choice puts its background in tiles of 64 x 64.
-- Not found on the disc: one small letter a screen (4 x 9 words or less). `tools/run/hd_count.py` lists what a pack lacks, scene by scene.
+- Not found on the disc: the space of the menu font (16 x 8, made by the game, CRC 00c9f090; no draw takes it) and, on the start screen, its palette.
+  `tools/run/hd_count.py` lists what a pack lacks, scene by scene.
+- The "start screen 63 to 84 %" of the counts below is not a missing picture (2026-12-29, sampled every 5 frames): the 150 draws without HD all come in
+  the first 5 frames of the main menu; from then to the next screen 90,946 of 90,960 draws take HD. Later batches come the same way, when a new screen
+  or place appears.
 
 - Count of 2026-12-28 (first full pack, 8,848 pictures, 510 MB, 429 s on the M1), 4x: main menu, choice of skater, loading, College and pause 99.9 to 100 %
   of the textured draws with HD, choice of level 99.8 %, start screen 75 % (a small letter).
@@ -132,6 +136,15 @@ its proportions. Title and loading keep 4:3 with black sides.
 - `tools/run/route_levels.py <n>` skates 30 s in one level; with GAME_HD it counts the HD share there.
 
 - Count of 2026-12-28 with 0.3.0 (`work/hd030.sh`, packs made again): every one of the seven levels after College at 99.9 to 100 % of the textured draws.
+
+## The two editors (French disc, 2026-12-29, by `tools/run/menus.py` from the main menu)
+
+- Create a skater (UP UP UP CROSS): the card, the looks, the points, the tricks, the board, then "save the player" to the memory card. After a restart
+  the skater is in the list, with what was changed.
+- Park editor (UP UP CROSS): L1/L2 the families of pieces, R1/R2 the pieces, CROSS places; START opens the menu. A park with a placed piece, saved,
+  loaded after a restart, then skated in its test run.
+- With HD Textures, 100.0 % of the textured draws in both editors and in the test run. No unknown dispatch.
+- The list of files to save calls its new entry "--AUCUNE CARTE--" while 15 blocks are free: the save works. Not compared with a console.
 
 ## Films
 
