@@ -1,39 +1,39 @@
 {
- "version": "0.3.0",
- "where": "Mac mini M4, macOS, OpenGL 4x, both passes; a script played. French and American discs counted with 0.3.0, each with the pack made again from that disc (8848 and 9366 pictures); the seven levels after College on the French disc, 30 s of skating each. The English scenes are those of 0.1.0 (Mac mini M6, 9484 pictures): the pack tool and its pictures are unchanged",
+ "version": "0.4.0",
+ "where": "Mac mini M4, macOS, OpenGL 4x, both passes; a script played. French and American discs counted with the engine kit-common-next-4 and the levels after College on the French disc; 0.4.0 ships next-5, which changes how composed textures are cached, not which pictures are found. The English scenes are those of 0.1.0 (9484 pictures)",
  "counter": "applied_draws",
  "scenes": {
   "start screen, French disc": [
-   458,
-   608
+   142,
+   310
   ],
   "main menu, French disc": [
-   33522,
-   33522
+   33300,
+   33300
   ],
   "choice of the skater, French disc": [
-   13270,
-   13270
+   13828,
+   13830
   ],
   "choice of the level, French disc": [
-   15452,
+   15450,
    15486
   ],
   "loading, French disc": [
-   12276,
-   12278
+   32244,
+   32248
   ],
   "College, French disc": [
-   208575,
-   208590
+   211837,
+   211850
   ],
   "College, further, French disc": [
-   307685,
-   307689
+   386375,
+   386441
   ],
   "pause, French disc": [
-   83640,
-   83646
+   64452,
+   64458
   ],
   "start screen, English disc": [
    160,
@@ -68,64 +68,64 @@
    78385
   ],
   "start screen, American disc": [
-   162,
-   254
+   378,
+   496
   ],
   "main menu, American disc": [
    30000,
    30000
   ],
   "choice of the skater, American disc": [
-   9115,
-   9115
+   7597,
+   7597
   ],
   "choice of the level, American disc": [
-   11264,
+   11258,
    11306
   ],
   "loading, American disc": [
-   32831,
-   32835
+   32254,
+   32258
   ],
   "College, American disc": [
-   168655,
-   168693
+   167685,
+   167724
   ],
   "College, further, American disc": [
-   343825,
-   343842
+   356400,
+   356404
   ],
   "pause, American disc": [
-   47801,
-   47805
+   53218,
+   53222
   ],
   "San Francisco, French disc": [
-   879187,
-   879217
+   877417,
+   877451
   ],
   "Alcatraz, French disc": [
-   980491,
-   980546
+   1107089,
+   1107105
   ],
   "The Sewers, French disc": [
-   599491,
-   599509
+   623931,
+   623947
   ],
   "Shipyard, French disc": [
-   824820,
-   824820
+   886589,
+   886593
   ],
   "Kona Skatepark, French disc": [
-   652129,
-   652193
+   639653,
+   639706
   ],
   "London, French disc": [
-   800972,
-   801006
+   719229,
+   719249
   ],
   "the kitchen, French disc": [
-   523409,
-   523444
+   550792,
+   550798
   ]
  },
  "files": {
@@ -141,6 +141,6 @@
   "both": 4201,
   "first_only": 4647,
   "original": 1,
-  "why": "French pack. 232 drawings under 64 texels (letters) have too few dots for the AI; 4415 index pictures, used when the game gives colours that are not on the disc, are drawn by pass 1 alone because the AI works on colours. English pack: 4523 both, 4961 first pass only. American pack: 4470 both, 4896 first pass only"
+  "why": "French pack. 232 drawings under 64 texels (letters) have too few dots for the AI; 4415 index pictures, used when the game gives colours that are not on the disc, keep pass 1: pass 2 on them was tried on the same frames of ten places and changed nothing a player can see (0.00 to 0.9 % of the screen's dots) while the pack took 547 s instead of 181 s. English pack: 4523 both, 4961 first pass only. American pack: 4470 both, 4896 first pass only"
  }
 }

@@ -148,12 +148,17 @@ its proportions. Title and loading keep 4:3 with black sides.
 - With HD Textures, 100.0 % of the textured draws in both editors and in the test run. No unknown dispatch.
 - The list of files to save calls its new entry "--AUCUNE CARTE--" while 15 blocks are free: the save works. Not compared with a console.
 
-## Index pictures and pass 2 (tried 2026-12-29, ten drawings, `work/index040.py`)
+## Index pictures keep pass 1 (decided 2026-12-29)
 
-They can have it: run the AI on the disc's own colours and bring each dot back to the palette entries of the texels around (`back()` in
-`dualpass.py`, what `follow` does today for the cut bitmaps). Shown under another palette, the distance to a real pass 2 went from 3.9 (pass 1) to 2.4
-on the average. The AI on the index numbers as grey does not work (19.7, noise on 256 colours): the order of a palette says nothing about its colours.
-In the tool it asks that the index picture alone is made from the brought-back copy, and the colour pictures stay the AI's own. Not done.
+Pass 2 on them works (hdtool b2d3470: 40 drawings, distance to a real pass 2 from 3.68 with pass 1 to 2.36), and was not taken: on the same frames of ten
+places (menus, both editors, four levels, the pause), 0.00 % of the screen's dots differ in menus and editors, 0.01 to 0.91 % in levels, not seen even
+enlarged, and the French pack took 547 s instead of 181 s on a Mac mini M4. The AI on the index numbers as grey does not work (19.7 against 3.92).
+Comparing two packs: `tools/run/compare_packs.py`, one save state reloaded for each pack, `PSX_X_DEBUG_PAUSE=1`; without it the game moves between the two shots.
+
+## Dithering (0.4.0)
+
+`[video] dithering = "fine"` in the three game.toml. "off" shows colour steps on the dark floor of the Sewers; "on" (the engine's default, so 0.3.0) lays a dot
+grain over streets and walls. A player's own choice in `settings.toml` wins.
 
 ## Career objectives (French disc, 2026-12-29, by `tools/run/career.py college|second|check`)
 

@@ -2,6 +2,12 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 - 2026-12-29
+
+- Dithering is now drawn at your screen's own dot: the grain the game laid over streets, walls and skies can hardly be seen, and no colour steps appear.
+  The launcher still offers the console's pattern or none.
+- A newer engine (psxrecomp beb81987). The HD textures made by 0.3.0 are kept: nothing to wait for.
+
 ## 0.3.0 - 2026-12-28
 
 - A newer engine (psxrecomp 042dc5e4): the same picture, and drawing the flat shapes with HD Textures costs less.

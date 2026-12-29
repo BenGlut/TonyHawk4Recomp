@@ -1,13 +1,14 @@
 #!/bin/bash
-# player.sh <kit.zip> <new folder> <setup|play|level|state|reload|soak>: what a new player does with the kit, in a hidden window and silent (Crash Bash's player.sh).
+# player.sh <kit.zip> <new folder> <setup|play|level|state|reload|look|soak>: what a new player does with the kit, in a hidden window and silent (Crash Bash's player.sh).
 #  setup  unzip, open the program, click Generate & rebuild (at SETUP_CLICK="x,y"; "none" = only a picture of the window), wait until the built game
 #         opens by itself (PROBE=1: only the clicks and their pictures); then the two checks of a player build (no recorders, C50; the overlay toolchain is there, C67)
 #  play   the built program: into the first level; a career saved on the memory card; restarted, the save loaded
 #  state  a save state in slot 1, in the level; reload: that state loaded, then the saved career (the two after an update)
+#  look   the built program with HD on: its share of HD draws, and the pause screen with the two ditherings (dither_shot.py)
 #  soak   the built program: 30 minutes (SOAK_MIN) at normal speed, the player's own video settings (start it as <game>-soak)
 #  OVER=1 setup: the zip over the folder as it is (an update: programs, saves and settings stay)
 # Pictures and logs in logs/player. DISC=2 in front: the English edition. Heavy: tools/heavy_lock.sh or shared/pool.py.
-Z="$1"; K="$2"; M="$3"; [ -n "$M" ] || { sed -n 2,7p "$0"; exit 2; }
+Z="$1"; K="$2"; M="$3"; [ -n "$M" ] || { sed -n 2,8p "$0"; exit 2; }
 [ -f "$Z" ] && Z="$(cd "$(dirname "$Z")" && pwd)/$(basename "$Z")"
 source "$(dirname "$0")/env.sh"; L="$W/logs/player"; mkdir -p "$L"; export GAME_PORT="${GAME_PORT:-4386}"
 # ISO_ROOT=<a folder that holds ISO/>: a run from a folder of its own, without discs (beside another job of this game)
@@ -43,6 +44,7 @@ setup) # the PATH of a player whose Terminal sees the tools README asks for (thi
 play) K="$(cd "$K" && pwd)"; game level route_level.py; game save route_end.py "START UP CROSS UP UP CROSS CROSS CROSS CROSS CROSS CROSS"; game load route_load.py
   find "$K" -name '*.mcd' -exec ls -l {} \; ;;
 level) K="$(cd "$K" && pwd)"; game level route_level.py ;;   # into the first level only
+look) K="$(cd "$K" && pwd)"; export HIRES=1; game look dither_shot.py; grep -h 'HD:\|dithering' "$L/look.txt" ;;
 state) K="$(cd "$K" && pwd)"; game state route_state.py save ;;   # a save state in slot 1, in the level
 reload) K="$(cd "$K" && pwd)"; game stateload route_state.py load; game load route_load.py ;;   # after an update: the old state and the old career
 soak) K="$(cd "$K" && pwd)"; export SDL_AUDIO_DUMMY_TIMESCALE=0.957
@@ -52,5 +54,5 @@ soak) K="$(cd "$K" && pwd)"; export SDL_AUDIO_DUMMY_TIMESCALE=0.957
   fi
   uptime; game soak soak.py "${SOAK_MIN:-30}"; uptime; grep -v '^ ' "$L/soak.txt" | grep 'minutes,\|sound output\|unknown\|interpreter\|FAILED' | cut -c1-400
   [ "${SOUND:-}" != real ] || cp "$L/settings.before" "$K/build-release/settings.toml" ;;
-*) sed -n 2,7p "$0"; exit 2 ;;
+*) sed -n 2,8p "$0"; exit 2 ;;
 esac

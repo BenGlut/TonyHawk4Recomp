@@ -1,8 +1,8 @@
 # Code map: Tony Hawk's Pro Skater 4
 
-Written by a script before each commit; do not edit. A better line here = a better first sentence in the file.
+Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
-Version 0.3.0. psxrecomp 042dc5e4ea; recomp-ui c40e9d59d1
+Version 0.4.0. psxrecomp beb8198761; recomp-ui c40e9d59d1
 
 ## Editions of the disc: one program each
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
@@ -69,7 +69,9 @@ Version 0.3.0. psxrecomp 042dc5e4ea; recomp-ui c40e9d59d1
 - `build.sh`: [measure]: the program, in build-release/.
 - `career.py`: college|second|check: a career objective finished in two levels by script, saved, then loaded in a new start (French disc only).
 - `compare_hd.py`: with GAME_HD=<pack folder> (run.sh): into the first level, the skater at rest, then the same place with the HD pictures and with the disc's own, a ...
+- `compare_packs.py`: <menus|park|college|1|3|6>: the same guest frame with three HD packs (folders work/cmp/pack, old, bare), pictured in logs/cmp11.
 - `dbg.py`: Wait until the game made n more VBlanks: the same time for the game whether it is paced or runs as fast as it can.
+- `dither_shot.py`: in the built program, with HD Textures on: into the first level, the HD share and the composed textures of 10 s of skating, then the pause screen ...
 - `env.sh`: read by generate.sh, build.sh and run.sh.
 - `explore.py`: [seconds]: from power-on into the first level with START then CROSS, and says which module comes when.
 - `farm.sh`: <job>: what one job of shared/pool.py does on a Mac mini: both programs from the discs there, then its runs.
@@ -85,7 +87,7 @@ Version 0.3.0. psxrecomp 042dc5e4ea; recomp-ui c40e9d59d1
 - `music.py`: in the first level, 6 s of what each stage of the sound gives (logs/music/tap*.wav: 0 the sound chip's output, 1 the music from the disc, 2 to the ...
 - `music_check.py`: <folder of music.py> <track 1 .bin of the disc>: is the music of the first level as loud as on the disc?
 - `pad.py`: [minutes]: the game stays on and obeys work/cmd.txt, one line "<number> <step>,<step>,...", until "<number> quit" or <minutes> (20).
-- `player.sh`: <kit.zip> <new folder> <setup|play|level|state|reload|soak>: what a new player does with the kit, in a hidden window and silent (Crash Bash's ...
+- `player.sh`: <kit.zip> <new folder> <setup|play|level|state|reload|look|soak>: what a new player does with the kit, in a hidden window and silent (Crash Bash's ...
 - `route_end.py`: ["<keys>"]: into the first level, then the keys given, a picture after each: to learn what the pause menu, the end of a run and the save ask.
 - `route_level.py`: from power-on into the first level (thps4.into_level).
 - `route_levels.py`: <level>: from power-on into free skate on one level (index in thps4.LEVELS), every level open (thps4.unlock_levels), then 30 s of skating with a ...
@@ -125,12 +127,31 @@ Version 0.3.0. psxrecomp 042dc5e4ea; recomp-ui c40e9d59d1
 - [controller] default_mode="digital"
 - [netplay] require_cue=true; required_tracks=1; required_disc_fp="ad7bd248819c3cd12bcbbbf89607e25add9f42c6f53
 
+## Names and addresses of the game
+By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not known yet.
+
+| name | 1 | 2 | 3 | where |
+|---|---|---|---|---|
+| vblank_handler | 0x800526c0 |  |  | `tools/run/route_measure.py` |
+| wait_vblanks | 0x8005273c |  |  | `tools/run/route_measure.py` |
+| vsync | 0x800a87d4 |  |  | `tools/run/route_measure.py` |
+| TABLE | 0x800c54ac |  |  | `tools/run/films.py` |
+| HEAD | 0x800d6254 | 0x800d5774 | 0x800d54bc | `tools/run/thps4.py` |
+| HEAD | 0x800d6254 |  |  | `tools/study/modules.py` |
+| SKATER | 0x800d9718 | 0x800d8cbc | 0x800d8954 | `tools/run/thps4.py` |
+| VBL | 0x800d9acc | 0x800d9070 | 0x800d8d08 | `tools/run/frame_step.py` |
+| PIC | 0x800d9b2c | 0x800d90d0 | 0x800d8d68 | `tools/run/frame_step.py` |
+| CHOICE | 0x800dac38 |  |  | `tools/run/compare_packs.py` |
+| CHOICE | 0x800dac38 |  |  | `tools/run/route_levels.py` |
+
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
 - `symbols.toml`
   - 4: pc = 0x800A7820
 - `tools/run/career.py`
   - 43: if u32(0x800DAC38) != 1: fail('San Francisco not chosen')
+- `tools/run/compare_packs.py`
+  - 9: CHOICE = 0x800DAC38; D = f'{W}/work/cmp'; O = f'{W}/logs/cmp11'; os.makedirs(O, exist_ok=True)
 - `tools/run/films.py`
   - 2: """films.py [first entry]: the game's films, played by the game itself. The film table (French program, 0x800C54AC, 36 bytes an entry: file name,
   - 9: TABLE, FIRST = 0x800C54AC, int(sys.argv[1]) if len(sys.argv) > 1 else 0
@@ -166,8 +187,8 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 134: - Level table at 0x800BC3AC, 104 bytes a level, +40 = goal points needed: College, San Francisco, Alcatraz, the Sewers, Shipyard, Kona, London, the
   - 136: - The level choice (module levelsel) opens a level from the careers on the memory card; a word at 0x800D958C that is not 0 opens them all. Only the
   - 137: tests write it (`thps4.unlock_levels`). The level highlighted on the choice is at 0x800DAC38.
-  - 163: - The skater is found by the pointer at 0x800D9718, his place at +4 (three words, /4096); a write there moves him.
-  - 172: - The French program's film table is at 0x800C54AC, 36 bytes an entry: file name, a second name, width 320 and flags, frame count and height 240, and
+  - 168: - The skater is found by the pointer at 0x800D9718, his place at +4 (three words, /4096); a write there moves him.
+  - 177: - The French program's film table is at 0x800C54AC, 36 bytes an entry: file name, a second name, width 320 and flags, frame count and height 240, and
 - `tools/study/modules.py`
   - 3: Read in SLES_039.56: 0x80024D80 loads a module on the heap, 0x80025088 relocates it (words offset|tag: 0 word, 1 HI16 + addend word, 2 LO16,
   - 4: 3 jump, end 0xFFFFFFFF: the engine's "counted" kinds); live modules are a list from 0x800D6254 (+0 exit, +4 base, +8 id, +0x2C next).
