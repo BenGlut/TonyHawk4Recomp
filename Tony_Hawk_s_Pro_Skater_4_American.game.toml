@@ -47,6 +47,8 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dithering at the screen's own dot: no colour steps in the dark floors, no pattern to see (compared on three levels). The player can choose another.
+dithering = "fine"
 
 # 16:9, only when the player turns the mod "Widescreen 16:9" on: the 3D is made narrower before the game sorts its shapes, so its own screen tests keep
 # what lies on the sides, and the wide picture is filled with it.
