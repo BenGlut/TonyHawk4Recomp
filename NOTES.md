@@ -179,6 +179,18 @@ grain over streets and walls. A player's own choice in `settings.toml` wins.
   the player's settings. Entries 0 to 3 are the films of the start, 4 to 15 name level films that are not on the disc, 16 to 32 the skaters' films.
 - `tools/run/films.py` copies four locked entries over the four of the start before the game plays them, so the game's own player runs them.
 
+## Update and kits (0.4.0, 2026-12-29)
+
+- The public 0.3.0 kit installed on a Mac mini M4, its HD pack made (8,848 pictures, both passes, 190 s), a career saved, a save state, a setting; then
+  the 0.4.0 kit (f72ac16) over it and Generate & rebuild (66 s): memory cards, save state, settings and mods byte for byte the same, the pack not made
+  again, the old state and career loaded. With the new engine, 368,882 of 368,952 textured draws in HD in 10 s of College; composed textures: 0 a second.
+- A fresh install of 0.4.0 built in 121 s and reached College.
+- 5 minutes in College from the updated install with HD, real sound device at volume 0: 49.74 VBlanks a second (slowest half minute 49.74), 0 sound
+  gaps, 298 s of sound, 0 unknown dispatches, about 0.9 GB.
+- GitHub had no Mac runner for this kit: the Mac kit was built with `shared/mac_kit.sh`; Windows and Linux came from Setup kit run 52573920880.
+- Script of the update: `work/newkit/update040.sh`. A test that starts the program with `--no-launcher` gets no HD pack made: make it with the kit's
+  `tools/assets/thps4_hdpack.py`, as the launcher does.
+
 ## Windows (2026-12-29)
 
 - Built from the public 0.3.0 kit on a real Windows 11 PC (Core i5-6500, Intel HD Graphics 530) with `shared/win_build.sh` (generate 100 s, build 374 s,
