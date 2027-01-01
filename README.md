@@ -105,7 +105,9 @@ career opens them). Tell us how far you get: [open an issue](https://github.com/
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| **Played by a script** | Built from the 0.3.0 kit on a Windows 11 PC; the start of the first level played | Installed and started by a script, not yet played |
+| **Played by a script** | Built from the 0.3.0 kit on a Windows 11 PC; the start of the first level played | Public 0.4.0 kit compiled and started on Ubuntu 24.04.5 x64 with the French program and disc |
+
+The [Linux check of 1 January 2027](docs/validation/2027-01-01-linux-start.md) reached the Neversoft intro and skateboard video. It proves compilation and startup only; interactive play, frame rate, sound, HD, saves and settings were not tested on Linux.
 
 All three are on the **[latest release page](https://github.com/BenGlut/TonyHawk4Recomp/releases/latest)**. Unzip yours into a
 folder of its own, for example `Documents/TonyHawk4`.

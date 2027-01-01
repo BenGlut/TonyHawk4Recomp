@@ -31,6 +31,9 @@ Version 0.4.0. psxrecomp beb8198761; recomp-ui c40e9d59d1
 - `kit-smoke-windows.yml`: Smoke test of a Windows kit (published, or from a Setup kit run) on a clean Windows runner, without a disc.
 - `setup-kit.yml`: Self-compile kits (setup host, no game code) for Linux, Windows and macOS.
 
+## docs/validation
+- `2027-01-01-linux-start.md`: Linux startup validation — 1 January 2027
+
 ## mods/plugins
 - `thps4_hd_textures.cpp`: HD Textures (from your disc): before the game starts, make the texture pack with tools/assets/thps4_hdpack.py from the disc the player selected, then ...
 - `thps4_widescreen.c`: 16:9: asks the engine for a wider picture.
